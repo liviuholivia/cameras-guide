@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="מדריך מצלמות אבטחה מפורט בעברית: DVR מול NVR מול XVR, מצלמות אנלוגיות מול IP, PoE, כבלים ומחברים, רזולוציות ועדשות, אחסון, פורטים וגישה מרחוק, אבטחה ופתרון תקלות צעד־אחר־צעד.">
+<link rel="icon" href="data:,">
+<title>מדריך מצלמות DVR/NVR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4fb; --bg2:#e2edf9; --card:#ffffff; --card2:#f4f9ff;
+  --ink:#0b1e33; --muted:#3d5a76; --line:#c3d6ea;
+  --accent:#0369a1; --accent2:#0f766e; --accent-ink:#ffffff;
+  --chip:#e0f2fe; --warn-bg:#fff7e6; --warn-line:#d97706; --warn-ink:#7c4a03;
+  --ok-bg:#e8f7ee; --ok-line:#15803d; --ok-ink:#14532d;
+  --bad-bg:#fdecec; --bad-line:#b91c1c; --bad-ink:#7f1d1d;
+  --code-bg:#0b1e33; --code-ink:#a5f3fc;
+  --shadow:0 10px 30px rgba(3,60,110,.12);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#050f1f; --bg2:#081831; --card:#0d2138; --card2:#0a1a2e;
+    --ink:#eaf4ff; --muted:#a9c4de; --line:#1e3d5f;
+    --accent:#22d3ee; --accent2:#2dd4bf; --accent-ink:#04222e;
+    --chip:#0e2c47; --warn-bg:#2b2108; --warn-line:#f59e0b; --warn-ink:#fde68a;
+    --ok-bg:#0a2a18; --ok-line:#4ade80; --ok-ink:#bbf7d0;
+    --bad-bg:#2e1010; --bad-line:#f87171; --bad-ink:#fecaca;
+    --code-bg:#04101f; --code-ink:#67e8f9;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  margin:0; font-family:"Assistant",system-ui,sans-serif; font-size:17px; line-height:1.65;
+  background:linear-gradient(180deg,var(--bg2),var(--bg) 320px); color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Rubik","Assistant",sans-serif;line-height:1.25;margin:0}
+p{margin:.55em 0}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{
+  position:absolute;top:-60px;right:16px;z-index:100;background:var(--accent);color:var(--accent-ink);
+  padding:12px 20px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s;
+}
+.skip:focus{top:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+header.hero{padding:34px 0 8px;text-align:center}
+.hero .kicker{font-weight:800;color:var(--accent);letter-spacing:.02em}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;margin:6px 0}
+.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:760px;margin:10px auto;color:var(--muted);font-size:1.12rem}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px;padding:0;list-style:none}
+.badges li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
+.searchbox{max-width:640px;margin:22px auto 6px;text-align:right}
+.searchbox label{font-weight:800;display:block;margin-bottom:6px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{
+  flex:1;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:10px 16px;
+  font:inherit;background:var(--card);color:var(--ink);min-width:0;
+}
+.searchrow input::placeholder{color:var(--muted)}
+.btn{
+  min-height:52px;border:0;border-radius:14px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:var(--accent-ink);
+}
+.btn.secondary{background:var(--card);color:var(--accent);border:2px solid var(--line)}
+#searchStatus{color:var(--muted);min-height:1.6em;margin:6px 2px 0;font-size:.95rem}
+nav.toc{
+  position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:18px -16px 0;padding:10px 16px;
+}
+nav.toc ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;justify-content:center}
+nav.toc a{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;
+}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:44px;scroll-margin-top:120px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-num{
+  flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);
+  font-family:"Rubik",sans-serif;font-weight:900;font-size:1.25rem;
+}
+.sec-head h2{font-size:clamp(1.45rem,4vw,2rem);font-weight:900}
+.sec-sub{color:var(--muted);margin:0 62px 14px 0}
+@media(max-width:560px){.sec-sub{margin-right:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:14px 0}
+.card h3{font-size:1.2rem;margin-bottom:4px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.grid .card{margin:0}
+ul.tight,ol.tight{margin:.4em 0;padding-inline-start:1.3em}
+ul.tight li,ol.tight li{margin:.3em 0}
+.callout{border:1.5px solid;border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.callout strong.t{display:block;margin-bottom:2px}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.callout.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
+.callout.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
+.callout.info{background:var(--card2);border-color:var(--accent);color:var(--ink)}
+code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.94em}
+.codeblock{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:16px 18px;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.7;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:var(--card)}
+caption{text-align:right;font-weight:800;padding:8px 2px}
+th,td{border:1px solid var(--line);padding:11px 13px;text-align:right;vertical-align:top}
+thead th{background:var(--chip);font-family:"Rubik",sans-serif}
+tbody th{background:var(--card2)}
+@media(max-width:680px){
+  table.resp,table.resp tbody,table.resp tr,table.resp td,table.resp th{display:block;width:100%}
+  table.resp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.resp tr{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+  table.resp td,table.resp tbody th{border:0;border-bottom:1px solid var(--line)}
+  table.resp td:last-child{border-bottom:0}
+  table.resp td::before{content:attr(data-label);display:block;font-weight:800;color:var(--accent);font-size:.88rem;margin-bottom:2px}
+}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:14px 0}
+.diagram figcaption{color:var(--muted);margin-top:10px;font-size:.95rem}
+.diagram svg{width:100%;height:auto;display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;font-weight:800;padding:16px 20px;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-inline-start:auto;color:var(--accent);font-weight:900}
+details[open] summary::after{content:"－"}
+details .body{padding:0 20px 18px}
+.calc{display:grid;gap:14px}
+@media(min-width:720px){.calc{grid-template-columns:1fr 1fr}}
+.field label{font-weight:800;display:block;margin-bottom:5px}
+.field .hint{color:var(--muted);font-size:.9rem;font-weight:400}
+.field input,.field select{
+  width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:9px 14px;
+  font:inherit;background:var(--card2);color:var(--ink);
+}
+.result{
+  margin-top:16px;border-radius:14px;padding:18px 20px;background:var(--card2);
+  border:1.5px dashed var(--accent);font-size:1.05rem;
+}
+.result .big{font-family:"Rubik",sans-serif;font-size:1.9rem;font-weight:900;color:var(--accent);display:block;line-height:1.2}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.88rem;margin:2px}
+.yes{color:var(--ok-line);font-weight:800}.no{color:var(--bad-line);font-weight:800}
+.checklist{list-style:none;padding:0;margin:.4em 0}
+.checklist li{padding:10px 44px 10px 8px;position:relative;border-bottom:1px solid var(--line)}
+.checklist li:last-child{border-bottom:0}
+.checklist li::before{
+  content:"✓";position:absolute;right:6px;top:8px;width:28px;height:28px;border-radius:9px;
+  display:grid;place-items:center;background:var(--chip);color:var(--accent);font-weight:900;
+}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;text-align:center;color:var(--muted)}
+footer .credit{font-weight:800;color:var(--ink);direction:ltr}
+#toTop{
+  position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline-end:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);
+  font-size:1.3rem;font-weight:900;box-shadow:var(--shadow);display:none;
+}
+#toTop.show{display:block}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"></head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן העיקרי</a>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">מדריך שטח למתקינים ולטכנאי רשת</p>
+  <h1>מצלמות אבטחה: <span class="grad">DVR · NVR · XVR</span></h1>
+  <p class="lead">כל מה שצריך כדי לתכנן, לחבר, להגדיר ולתקן מערכת מצלמות — מההבדל בין אנלוגי ל־IP, דרך PoE וכבלים, ועד פורטים, גישה מרחוק ואבטחה. מוסבר צעד־אחר־צעד, עם דוגמאות מהשטח ומחשבונים.</p>
+  <ul class="badges" aria-label="נושאי המדריך">
+    <li>DVR מול NVR מול XVR</li><li>PoE ותקציב הספק</li><li>BNC ו־RJ45</li>
+    <li>אחסון וימי הקלטה</li><li>פורטים וגישה מרחוק</li><li>תקלות ופתרונות</li>
+  </ul>
+  <div class="searchbox" role="search">
+    <label for="q">חיפוש במדריך</label>
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="לדוגמה: PoE, פורט 554, אין תמונה, דיסק מלא…" autocomplete="off" aria-describedby="searchStatus">
+      <button class="btn secondary" id="clearSearch" type="button">ניקוי</button>
+    </div>
+    <p id="searchStatus" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="תוכן המדריך">
+  <ul>
+    <li><a href="#intro">איך זה עובד</a></li>
+    <li><a href="#compare">DVR/NVR/XVR</a></li>
+    <li><a href="#cameras">סוגי מצלמות</a></li>
+    <li><a href="#poe">PoE</a></li>
+    <li><a href="#cables">כבלים ומחברים</a></li>
+    <li><a href="#lens">רזולוציה ועדשות</a></li>
+    <li><a href="#storage">אחסון</a></li>
+    <li><a href="#network">רשת ופורטים</a></li>
+    <li><a href="#remote">גישה מרחוק</a></li>
+    <li><a href="#security">אבטחה</a></li>
+    <li><a href="#install">התקנה</a></li>
+    <li><a href="#trouble">תקלות</a></li>
+    <li><a href="#choose">בחירת מערכת</a></li>
+    <li><a href="#glossary">מילון מונחים</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="intro" aria-labelledby="h-intro">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">1</span><h2 id="h-intro">איך מערכת מצלמות עובדת?</h2></div>
+  <p class="sec-sub">שלושה חלקים: מצלמות שמצלמות, מקליט ששומר, ומסך או אפליקציה שמציגים.</p>
+  <div class="card">
+    <p>כל מערכת מצלמות אבטחה (CCTV) בנויה מאותה שרשרת:</p>
+    <ol class="tight">
+      <li><strong>המצלמה</strong> קולטת אור דרך העדשה והופכת אותו לאות וידאו — אנלוגי (על כבל קואקס) או דיגיטלי (על כבל רשת).</li>
+      <li><strong>המקליט</strong> (DVR / NVR / XVR) מקבל את כל המצלמות, דוחס את הווידאו ושומר אותו על דיסק קשיח, בדרך כלל במעגליות — כשהדיסק מתמלא, ההקלטות הישנות נמחקות אוטומטית.</li>
+      <li><strong>הצפייה</strong> נעשית על מסך שמחובר למקליט (HDMI/VGA), ממחשב ברשת המקומית, או מהטלפון דרך האינטרנט.</li>
+    </ol>
+    <p>ההבדל המהותי בין סוגי המערכות הוא <strong>איפה הווידאו הופך לדיגיטלי</strong>: במערכת אנלוגית זה קורה בתוך המקליט (DVR), ובמערכת IP זה קורה כבר בתוך המצלמה עצמה — והמקליט (NVR) רק מקבל זרם דיגיטלי מוכן דרך הרשת.</p>
+  </div>
+  <figure class="diagram">
+    <svg viewBox="0 0 900 300" role="img" aria-labelledby="diagTitle diagDesc">
+      <title id="diagTitle">תרשים: מערכת אנלוגית מול מערכת IP</title>
+      <desc id="diagDesc">למעלה: מצלמות אנלוגיות מחוברות בכבל קואקס עם מחבר BNC וכבל חשמל נפרד אל DVR. למטה: מצלמות IP מחוברות בכבל רשת אחד עם PoE אל מתג ומשם אל NVR וראוטר.</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+        </marker>
+      </defs>
+      <g font-family="Assistant,sans-serif" font-size="17" fill="currentColor">
+        <text x="880" y="34" text-anchor="end" font-weight="800">אנלוגי — DVR</text>
+        <rect x="700" y="52" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="790" y="86" text-anchor="middle">מצלמה אנלוגית</text>
+        <rect x="360" y="52" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="450" y="86" text-anchor="middle" font-weight="800">DVR + דיסק</text>
+        <rect x="40" y="52" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="130" y="86" text-anchor="middle">מסך / טלפון</text>
+        <line x1="700" y1="72" x2="546" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="623" y="62" text-anchor="middle" font-size="14">קואקס BNC</text>
+        <line x1="700" y1="96" x2="546" y2="96" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="623" y="118" text-anchor="middle" font-size="14">חשמל 12V נפרד</text>
+        <line x1="360" y1="80" x2="226" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="880" y="176" text-anchor="end" font-weight="800">IP — NVR</text>
+        <rect x="700" y="194" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="790" y="228" text-anchor="middle">מצלמת IP</text>
+        <rect x="470" y="194" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="560" y="228" text-anchor="middle">מתג PoE</text>
+        <rect x="240" y="194" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="330" y="228" text-anchor="middle" font-weight="800">NVR + דיסק</text>
+        <rect x="20" y="194" width="170" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="105" y="228" text-anchor="middle">ראוטר / אינטרנט</text>
+        <line x1="700" y1="222" x2="656" y2="222" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="678" y="212" text-anchor="middle" font-size="13">RJ45</text>
+        <line x1="470" y1="222" x2="426" y2="222" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="240" y1="222" x2="196" y2="222" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="450" y="288" text-anchor="middle" font-size="15">ב־IP כבל רשת אחד מעביר גם וידאו וגם חשמל (PoE). באנלוגי צריך שני כבלים לכל מצלמה.</text>
+      </g>
+    </svg>
+    <figcaption>ההבדל בתשתית: אנלוגי = כבל וידאו + כבל חשמל לכל מצלמה. IP עם PoE = כבל רשת אחד לכל מצלמה.</figcaption>
+  </figure>
+</section>
+
+<section id="compare" aria-labelledby="h-compare">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">2</span><h2 id="h-compare">DVR מול NVR מול XVR</h2></div>
+  <p class="sec-sub">שלושת המקליטים נראים אותו דבר מבחוץ — ההבדל הוא בסוג המצלמות שהם מקבלים.</p>
+  <div class="grid c3">
+    <article class="card">
+      <h3>DVR</h3>
+      <p><span class="mono">Digital Video Recorder</span></p>
+      <p>מקליט למצלמות <strong>אנלוגיות</strong>. מאחור יש שורת מחברי BNC עגולים — אחד לכל מצלמה. המקליט ממיר את האות האנלוגי לדיגיטלי ודוחס אותו.</p>
+      <ul class="tight">
+        <li>מתאים לתשתית קואקס קיימת</li>
+        <li>זול ופשוט, בלי הגדרות רשת למצלמות</li>
+        <li>אין PoE — כל מצלמה צריכה חשמל בנפרד</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>NVR</h3>
+      <p><span class="mono">Network Video Recorder</span></p>
+      <p>מקליט למצלמות <strong>IP</strong>. המצלמות מחוברות דרך הרשת (בדרך כלל למתג PoE), וה־NVR מקבל מהן זרם דיגיטלי מוכן. לחלק מהדגמים יש יציאות PoE מובנות מאחור.</p>
+      <ul class="tight">
+        <li>רזולוציות גבוהות, אנליטיקה חכמה</li>
+        <li>כבל אחד למצלמה (וידאו + חשמל)</li>
+        <li>דורש הבנה בסיסית ברשתות וכתובות IP</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>XVR / HVR</h3>
+      <p><span class="mono">Hybrid / Penta-brid</span></p>
+      <p>מקליט <strong>היברידי</strong>: מקבל גם מצלמות אנלוגיות (BNC) וגם מצלמות IP. הפתרון הנפוץ לשדרוג הדרגתי — משאירים את האנלוגיות הישנות ומוסיפים IP חדשות.</p>
+      <ul class="tight">
+        <li>תומך AHD / TVI / CVI / CVBS + IP</li>
+        <li>אידיאלי כשיש תשתית קואקס תקינה</li>
+        <li>לבדוק כמה ערוצי IP נוספים באמת נתמכים</li>
+      </ul>
+    </article>
+  </div>
+  <table class="resp">
+    <caption>השוואה מלאה בין סוגי המקליטים</caption>
+    <thead><tr><th scope="col">מאפיין</th><th scope="col">DVR</th><th scope="col">NVR</th><th scope="col">XVR</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">סוג מצלמות</th><td data-label="DVR">אנלוגיות בלבד</td><td data-label="NVR">IP בלבד</td><td data-label="XVR">אנלוגיות + IP</td></tr>
+      <tr><th scope="row">חיבור למצלמה</th><td data-label="DVR">קואקס + BNC, חשמל נפרד</td><td data-label="NVR">כבל רשת RJ45, לרוב PoE</td><td data-label="XVR">שני הסוגים</td></tr>
+      <tr><th scope="row">מרחק מרבי טיפוסי</th><td data-label="DVR">עד כ־300–500 מ׳ בקואקס איכותי (תלוי תקן)</td><td data-label="NVR">100 מ׳ לכבל רשת (יותר עם סיב/מגברים)</td><td data-label="XVR">לפי סוג המצלמה</td></tr>
+      <tr><th scope="row">רזולוציה מרבית</th><td data-label="DVR">לרוב עד 5–8MP ב־HD אנלוגי</td><td data-label="NVR">4K / 8MP ומעלה</td><td data-label="XVR">תלוי דגם וערוץ</td></tr>
+      <tr><th scope="row">השהיה (Latency)</th><td data-label="DVR">כמעט אפס — תמונה חיה מיידית</td><td data-label="NVR">חצי שנייה עד כמה שניות</td><td data-label="XVR">לפי סוג המצלמה</td></tr>
+      <tr><th scope="row">אנליטיקה חכמה</th><td data-label="DVR">מוגבלת (בחלק מהדגמים זיהוי אדם/רכב)</td><td data-label="NVR">עשירה: זיהוי פנים, לוחיות, חציית קו ועוד</td><td data-label="XVR">בינונית</td></tr>
+      <tr><th scope="row">עלות מערכת</th><td data-label="DVR">הזולה ביותר</td><td data-label="NVR">גבוהה יותר, אבל גמישה</td><td data-label="XVR">בינונית</td></tr>
+      <tr><th scope="row">מתי לבחור</th><td data-label="DVR">תקציב נמוך, תשתית קיימת, אתר קטן</td><td data-label="NVR">מערכת חדשה, איכות וגמישות</td><td data-label="XVR">שדרוג מערכת אנלוגית קיימת</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info">
+    <strong class="t">דוגמה מהשטח</strong>
+    חנות עם 6 מצלמות אנלוגיות ישנות ותשתית קואקס תקינה בקירות: במקום לחצוב ולהשחיל כבלי רשת חדשים, מתקינים XVR, משאירים 4 מצלמות אנלוגיות, ומוסיפים 2 מצלמות IP באיכות גבוהה מעל הקופה ובכניסה. חוסכים יום עבודה — ומקבלים איכות איפה שחשוב.
+  </div>
+  <div class="card">
+    <h3>מושגים שחייבים להכיר במקליט</h3>
+    <ul class="tight">
+      <li><strong>ערוצים (Channels):</strong> מספר המצלמות המרבי — 4 / 8 / 16 / 32 / 64. תמיד לקנות מקליט עם ערוצים פנויים להרחבה.</li>
+      <li><strong>רוחב־פס נכנס (Incoming Bandwidth):</strong> ב־NVR, סך ה־Mbps שהמקליט מסוגל לקלוט מכל המצלמות יחד. 8 מצלמות של 6Mbps = 48Mbps — המקליט חייב לתמוך ביותר מזה.</li>
+      <li><strong>זרם ראשי ומשני (Main / Sub Stream):</strong> הראשי באיכות מלאה להקלטה, המשני באיכות נמוכה לצפייה בטלפון בלי לחנוק את הרשת.</li>
+      <li><strong>מפרצי דיסק (HDD Bays):</strong> כמה דיסקים נכנסים ומה הנפח המרבי לכל דיסק. בדגמים מסוימים יש RAID.</li>
+      <li><strong>יציאות אזעקה וקול:</strong> כניסות חיישנים, יציאת ממסר, מיקרופון/רמקול — לפי צורך.</li>
+    </ul>
+  </div>
+</section>
+<section id="cameras" aria-labelledby="h-cameras">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">3</span><h2 id="h-cameras">מצלמות אנלוגיות מול מצלמות IP</h2></div>
+  <p class="sec-sub">לא כל "אנלוגי" הוא אותו דבר — יש ארבעה תקנים, והם לא תמיד מדברים ביניהם.</p>
+  <table class="resp">
+    <caption>תקני ה־HD האנלוגיים הנפוצים</caption>
+    <thead><tr><th scope="col">תקן</th><th scope="col">מי עומד מאחוריו</th><th scope="col">רזולוציות</th><th scope="col">הערות שטח</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CVBS</th><td data-label="מקור">התקן הישן (PAL/NTSC)</td><td data-label="רזולוציות">עד כ־960H, איכות נמוכה</td><td data-label="הערות">מצלמות ישנות מאוד. כל מקליט מודרני קורא אותו.</td></tr>
+      <tr><th scope="row">AHD</th><td data-label="מקור">Nextchip (קוריאה)</td><td data-label="רזולוציות">720p / 1080p / 4MP / 5MP / 8MP</td><td data-label="הערות">נפוץ וזול. מרחק טוב על קואקס.</td></tr>
+      <tr><th scope="row">HD-TVI</th><td data-label="מקור">Hikvision</td><td data-label="רזולוציות">720p עד 8MP (4K)</td><td data-label="הערות">התקן של Hikvision. מרחקים ארוכים, שליטה בתפריט דרך הכבל (UTC).</td></tr>
+      <tr><th scope="row">HD-CVI</th><td data-label="מקור">Dahua</td><td data-label="רזולוציות">720p עד 8MP (4K)</td><td data-label="הערות">התקן של Dahua. מעביר גם קול על אותו כבל בחלק מהדגמים.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <strong class="t">מלכודת תאימות</strong>
+    מצלמת TVI על מקליט שתומך רק AHD עלולה לתת מסך שחור או תמונה מרצדת. רוב ה־XVR המודרניים הם "Penta-brid" וקוראים את כל התקנים אוטומטית — אבל תמיד לבדוק במפרט, ואם המצלמה תומכת בהחלפת תקן (כפתור/ג׳ויסטיק על הכבל), לכוון אותה לתקן של המקליט.
+  </div>
+  <div class="grid c2">
+    <article class="card">
+      <h3>מצלמה אנלוגית</h3>
+      <ul class="tight">
+        <li><span class="yes">יתרונות:</span> זולה, פשוטה, תמונה חיה בלי השהיה, מרחקים ארוכים על קואקס, לא חשופה להתקפות רשת.</li>
+        <li><span class="no">חסרונות:</span> חשמל נפרד לכל מצלמה, אין אנליטיקה במצלמה, כבל אחד לכל מצלמה עד למקליט, איכות מוגבלת.</li>
+        <li>חיבור: BNC לווידאו + מחבר DC 12V לחשמל.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>מצלמת IP</h3>
+      <ul class="tight">
+        <li><span class="yes">יתרונות:</span> איכות גבוהה, PoE בכבל אחד, אנליטיקה בתוך המצלמה, אפשר לחבר דרך מתגים קיימים, גמישות מלאה במיקום.</li>
+        <li><span class="no">חסרונות:</span> יקרה יותר, השהיה קלה, דורשת תכנון רשת ואבטחה (סיסמאות, עדכונים).</li>
+        <li>חיבור: RJ45 אחד — וידאו, חשמל (PoE), קול ונתונים.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="card">
+    <h3>ONVIF — השפה המשותפת של מצלמות IP</h3>
+    <p><strong>ONVIF</strong> הוא תקן פתוח שמאפשר למצלמת IP של יצרן אחד לעבוד עם NVR של יצרן אחר. בפועל: <span class="mono">Profile S</span> לזרם וידאו בסיסי, <span class="mono">Profile T</span> לדחיסת H.265 ואנליטיקה, <span class="mono">Profile G</span> להקלטה על כרטיס במצלמה.</p>
+    <ul class="tight">
+      <li>תמיד עדיף מצלמה ומקליט מאותו יצרן — מקבלים את כל הפיצ׳רים (אנליטיקה, הגדרות מהמקליט).</li>
+      <li>בחיבור ONVIF בין יצרנים שונים: להפעיל ONVIF בהגדרות המצלמה, ליצור משתמש ONVIF עם סיסמה, ולהזין אותו במקליט. לפעמים צריך גם לכוון שעה (NTP) זהה בשני הצדדים.</li>
+      <li>זרם הווידאו עצמו עובר בפרוטוקול <span class="mono">RTSP</span> (פורט 554) — כך גם תוכנות כמו VLC יכולות להציג מצלמה.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>צורות מצלמה — מה מתאים לאן</h3>
+    <table class="resp">
+      <caption>צורות מצלמה נפוצות ושימושיהן</caption>
+      <thead><tr><th scope="col">צורה</th><th scope="col">איפה מתאימה</th><th scope="col">הערות</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bullet (צינור)</th><td data-label="שימוש">חוץ, חצר, חניה, היקף</td><td data-label="הערות">בולטת ומרתיעה. מגן שמש נגד סנוור. מושכת קורי עכביש בלילה.</td></tr>
+        <tr><th scope="row">Dome (כיפה)</th><td data-label="שימוש">פנים, תקרה, חנויות</td><td data-label="הערות">דיסקרטית, קשה לדעת לאן מצלמת. כיפת פלסטיק עלולה להחזיר IR בלילה אם מלוכלכת.</td></tr>
+        <tr><th scope="row">Turret / Eyeball</th><td data-label="שימוש">פנים וחוץ</td><td data-label="הערות">הפופולרית היום: כיוון קל, בלי בעיות החזר IR של כיפה.</td></tr>
+        <tr><th scope="row">PTZ</th><td data-label="שימוש">שטחים גדולים, מחסנים, חניונים</td><td data-label="הערות">מסתובבת ומזמזמת (Pan/Tilt/Zoom). צורכת יותר חשמל — לבדוק PoE+.</td></tr>
+        <tr><th scope="row">Fisheye / פנורמית</th><td data-label="שימוש">אולמות, לובי, חנות שלמה</td><td data-label="הערות">360° במצלמה אחת, תמונה מעוותת בקצוות. דורשת מקליט/תוכנה שיודעים "ליישר" אותה.</td></tr>
+        <tr><th scope="row">מיני / נסתרת</th><td data-label="שימוש">קופה, נקודת תצפית צרה</td><td data-label="הערות">קטנה ולא בולטת. לבדוק חוקיות ופרטיות לפני התקנה נסתרת.</td></tr>
+      </tbody>
+    </table>
+    <p><span class="tag">IP66/IP67</span> אטימות למים ואבק לחוץ · <span class="tag">IK10</span> עמידות בוונדליזם · <span class="tag">IR</span> תאורת אינפרה־אדום ללילה · <span class="tag">WDR</span> איזון נגד סנוור · <span class="tag">מיקרופון מובנה</span> קול על אותו כבל</p>
+  </div>
+</section>
+
+<section id="poe" aria-labelledby="h-poe">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">4</span><h2 id="h-poe">PoE — חשמל על כבל הרשת</h2></div>
+  <p class="sec-sub">Power over Ethernet: כבל רשת אחד מעביר למצלמת IP גם נתונים וגם חשמל. בלי שקעים ליד כל מצלמה.</p>
+  <table class="resp">
+    <caption>תקני PoE והספקים</caption>
+    <thead><tr><th scope="col">תקן</th><th scope="col">שם נפוץ</th><th scope="col">הספק במתג</th><th scope="col">הספק במצלמה</th><th scope="col">מתאים ל־</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">802.3af</th><td data-label="שם">PoE</td><td data-label="במתג">15.4W</td><td data-label="במצלמה">עד 12.95W</td><td data-label="מתאים">רוב מצלמות ה־IP הרגילות (צורכות 4–8W)</td></tr>
+      <tr><th scope="row">802.3at</th><td data-label="שם">PoE+</td><td data-label="במתג">30W</td><td data-label="במצלמה">עד 25.5W</td><td data-label="מתאים">PTZ, מצלמות עם חימום/מאוורר, תאורה חזקה</td></tr>
+      <tr><th scope="row">802.3bt</th><td data-label="שם">PoE++</td><td data-label="במתג">60W / 90W</td><td data-label="במצלמה">עד 51W / 71W</td><td data-label="מתאים">PTZ גדולות, נקודות גישה, מסכים</td></tr>
+      <tr><th scope="row">Passive PoE</th><td data-label="שם">לא תקני</td><td data-label="במתג">משתנה</td><td data-label="במצלמה">משתנה</td><td data-label="מתאים">מזרקים זולים — סכנה לציוד שלא תומך. להימנע במצלמות.</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <h3>תקציב הספק (PoE Budget) — הטעות הכי נפוצה</h3>
+    <p>למתג PoE יש <strong>תקציב הספק כולל</strong> לכל היציאות יחד, לא לכל יציאה בנפרד. מתג 8 יציאות עם תקציב 65W לא יוכל להפעיל 8 מצלמות של 12W (סה״כ 96W) — המצלמות האחרונות פשוט לא יידלקו, או שיתחילו להתנתק בלילה כשה־IR נדלק והצריכה קופצת.</p>
+    <ul class="tight">
+      <li>צריכת מצלמה רגילה: 4–7W ביום, 7–12W בלילה עם IR.</li>
+      <li>תמיד לחשב לפי <strong>צריכת הלילה המרבית</strong> מהמפרט, ולהשאיר מרווח של 20% לפחות.</li>
+      <li>אם ה־NVR מספק PoE מובנה — התקציב שלו בדרך כלל מוגבל יותר ממתג ייעודי. לבדוק במפרט.</li>
+      <li>מרחק מרבי ל־PoE על כבל תקין: 100 מטר. מעבר לזה — מתג נוסף באמצע, סיב אופטי, או מצלמה עם ספק מקומי.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>מחשבון תקציב PoE</h3>
+    <form class="calc" id="poeForm">
+      <div class="field">
+        <label for="poeCams">מספר מצלמות</label>
+        <input id="poeCams" type="number" min="1" max="64" value="8" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="poeWatts">צריכה מרבית למצלמה (W) <span class="hint">— מהמפרט, כולל IR בלילה</span></label>
+        <input id="poeWatts" type="number" min="1" max="90" step="0.5" value="9" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="poeBudget">תקציב ההספק של המתג / NVR (W)</label>
+        <input id="poeBudget" type="number" min="1" max="2000" value="96" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="poeMargin">מרווח ביטחון</label>
+        <select id="poeMargin">
+          <option value="0">בלי מרווח</option>
+          <option value="0.2" selected>20% (מומלץ)</option>
+          <option value="0.3">30% (מחמיר)</option>
+        </select>
+      </div>
+    </form>
+    <div class="result" id="poeResult" role="status" aria-live="polite"></div>
+  </div>
+  <div class="callout warn">
+    <strong class="t">זהירות: מזרק PoE פסיבי</strong>
+    מזרק פסיבי (Passive Injector) דוחף מתח קבוע לכבל בלי משא־ומתן. חיבור שלו לציוד שלא מצפה למתח עלול לשרוף יציאת רשת. במערכות מצלמות להשתמש רק ב־PoE תקני (802.3af/at/bt) ממתג או ממזרק תקני.
+  </div>
+</section>
+
+<section id="cables" aria-labelledby="h-cables">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">5</span><h2 id="h-cables">כבלים ומחברים: BNC מול RJ45</h2></div>
+  <p class="sec-sub">חצי מהתקלות בשטח הן כבל או מחבר — לא המצלמה ולא המקליט.</p>
+  <div class="grid c2">
+    <article class="card">
+      <h3>אנלוגי: קואקס + BNC</h3>
+      <ul class="tight">
+        <li><strong>כבל:</strong> RG59 (הנפוץ למצלמות) או RG6 למרחקים ארוכים. כבל "סיאמי" (Siamese) = קואקס + זוג חשמל באותה מעטפת.</li>
+        <li><strong>מחבר BNC:</strong> מתחבר בסיבוב רבע־סיבוב (Bayonet). סוגי חיבור: לחיצה (Crimp) — האמין ביותר; הברגה; ומחבר מהיר עם ברגים — נוח אבל מתרופף עם הזמן.</li>
+        <li><strong>חשמל:</strong> מחבר DC ‏5.5×2.1 מ״מ, 12V. מרכז = פלוס (+), מעטפת = מינוס (−). להפוך קוטביות = מצלמה מתה.</li>
+        <li><strong>מרחק:</strong> HD אנלוגי על RG59 איכותי — עד כ־200–300 מ׳ ב־1080p, פחות ברזולוציות גבוהות. כבל זול עם ליבת אלומיניום מצופה נחושת (CCA) מקצר את המרחק ומתחמם.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>IP: כבל רשת + RJ45</h3>
+      <ul class="tight">
+        <li><strong>כבל:</strong> Cat5e מספיק למצלמות (עד 1Gbps), Cat6 לעתיד ולמרחקים. תמיד <strong>נחושת מלאה (Solid Copper)</strong> — לא CCA, במיוחד עם PoE.</li>
+        <li><strong>מחבר RJ45:</strong> לחיצה לפי תקן T568B בשני הצדדים (או T568A — העיקר זהה). זוגות הצבעים חשובים: לא "לפי הסדר" אלא לפי התקן.</li>
+        <li><strong>חוץ:</strong> כבל חיצוני עם מעטפת PE עמידת UV, או בתוך צינור. מחבר אטום (Waterproof gland) במצלמות חוץ.</li>
+        <li><strong>מרחק:</strong> 100 מטר תקני. מעבר לזה האות והמתח נחלשים — המצלמה תתנתק לסירוגין.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="card">
+    <h3>סדר צבעים T568B (הנפוץ בישראל)</h3>
+    <div class="codeblock" dir="ltr">Pin:  1        2        3       4       5        6       7        8
+      White/   Orange   White/  Blue    White/   Green   White/   Brown
+      Orange            Green           Blue              Brown</div>
+    <p>כלל אצבע לזכירה: <strong>כתום, ירוק, כחול, חום</strong> — כשהלבן־מעורבב בא לפני הצבע המלא, חוץ מהכחול והחום שנמצאים באמצע ובסוף. אחרי לחיצה תמיד לבדוק עם בודק כבלים (Cable Tester) — דקה של בדיקה חוסכת שעה של חיפוש תקלה.</p>
+  </div>
+  <table class="resp">
+    <caption>איזה כבל לאיזה מרחק</caption>
+    <thead><tr><th scope="col">מצב</th><th scope="col">פתרון</th><th scope="col">הערה</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">IP עד 100 מ׳</th><td data-label="פתרון">Cat5e/Cat6 נחושת + PoE</td><td data-label="הערה">המצב הרגיל.</td></tr>
+      <tr><th scope="row">IP ‏100–250 מ׳</th><td data-label="פתרון">מתג PoE באמצע הדרך, או מאריך PoE (Extender)</td><td data-label="הערה">המאריך עצמו צורך הספק מהתקציב.</td></tr>
+      <tr><th scope="row">IP מעל 250 מ׳ / בין מבנים</th><td data-label="פתרון">סיב אופטי + ממירי מדיה, חשמל מקומי במצלמה</td><td data-label="הערה">גם מבודד חשמלית — חשוב נגד ברקים בין מבנים.</td></tr>
+      <tr><th scope="row">אנלוגי על כבל רשת קיים</th><td data-label="פתרון">Balun — ממיר BNC לזוג שזור (UTP)</td><td data-label="הערה">זוג אחד לווידאו, אפשר זוג נוסף לחשמל במרחק קצר. עד כ־200 מ׳ ב־HD.</td></tr>
+      <tr><th scope="row">אנלוגי מרחק ארוך</th><td data-label="פתרון">RG6 איכותי או סיב אופטי</td><td data-label="הערה">לבדוק תמיכת תקן במרחק הנדרש במפרט.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info">
+    <strong class="t">דוגמה מהשטח</strong>
+    מצלמה שמתנתקת כל ערב ב־19:00 וחוזרת בבוקר: כמעט תמיד נפילת מתח. בלילה ה־IR נדלק, הצריכה עולה, ובכבל ארוך או דק המתח במצלמה צונח מתחת לסף. הפתרון: כבל עבה יותר, ספק קרוב יותר, או מעבר ל־PoE תקני שמפצה על נפילת המתח.
+  </div>
+</section>
+
+<section id="lens" aria-labelledby="h-lens">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">6</span><h2 id="h-lens">רזולוציות, עדשות ואיכות תמונה</h2></div>
+  <p class="sec-sub">יותר מגה־פיקסל לא תמיד אומר תמונה טובה יותר — העדשה והתאורה קובעות לא פחות.</p>
+  <table class="resp">
+    <caption>רזולוציות נפוצות במצלמות אבטחה</caption>
+    <thead><tr><th scope="col">שם</th><th scope="col">פיקסלים</th><th scope="col">מגה־פיקסל</th><th scope="col">מתאים ל־</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">720p / 1MP</th><td data-label="פיקסלים" class="mono">1280×720</td><td data-label="MP">1MP</td><td data-label="שימוש">סקירה כללית, מערכות ישנות</td></tr>
+      <tr><th scope="row">1080p / 2MP</th><td data-label="פיקסלים" class="mono">1920×1080</td><td data-label="MP">2MP</td><td data-label="שימוש">הסטנדרט הבסיסי היום. זיהוי פנים במרחק קצר</td></tr>
+      <tr><th scope="row">4MP</th><td data-label="פיקסלים" class="mono">2560×1440</td><td data-label="MP">4MP</td><td data-label="שימוש">איזון טוב בין איכות לאחסון — הבחירה הנפוצה</td></tr>
+      <tr><th scope="row">5MP</th><td data-label="פיקסלים" class="mono">2592×1944</td><td data-label="MP">5MP</td><td data-label="שימוש">יחס 4:3, כיסוי גובה גדול יותר</td></tr>
+      <tr><th scope="row">8MP / 4K</th><td data-label="פיקסלים" class="mono">3840×2160</td><td data-label="MP">8MP</td><td data-label="שימוש">חניונים, שטחים גדולים, זום דיגיטלי בהקלטה</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <h3>עדשה: אורך מוקד וזווית ראייה</h3>
+    <p>אורך המוקד נמדד במילימטרים: <strong>מספר קטן = זווית רחבה</strong> (רואים הרבה שטח, פרטים קטנים), <strong>מספר גדול = זום</strong> (שטח צר, פרטים גדולים). ערכים טיפוסיים לחיישן 1/2.8″:</p>
+    <table class="resp">
+      <caption>אורך מוקד מול זווית ראייה אופקית</caption>
+      <thead><tr><th scope="col">עדשה</th><th scope="col">זווית אופקית בקירוב</th><th scope="col">שימוש טיפוסי</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2.8 מ״מ</th><td data-label="זווית">כ־100°</td><td data-label="שימוש">חדר, חנות קטנה, כניסה מקרוב</td></tr>
+        <tr><th scope="row">3.6 מ״מ</th><td data-label="זווית">כ־85°</td><td data-label="שימוש">הבחירה הכללית לבית ולעסק</td></tr>
+        <tr><th scope="row">6 מ״מ</th><td data-label="זווית">כ־55°</td><td data-label="שימוש">חצר, חניה, מסדרון ארוך</td></tr>
+        <tr><th scope="row">12 מ״מ</th><td data-label="זווית">כ־30°</td><td data-label="שימוש">שער רחוק, לוחיות רישוי, נקודה ספציפית</td></tr>
+        <tr><th scope="row">Varifocal 2.7–13.5 מ״מ</th><td data-label="זווית">מתכווננת</td><td data-label="שימוש">כשלא יודעים מראש — מכוונים בשטח, לרוב ממונעת (Motorized)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>כלל שטח:</strong> לזיהוי פנים של אדם צריך בערך 250 פיקסלים לרוחב הפנים בהקלטה. מצלמת 4MP עם עדשת 2.8 מ״מ מכסה שטח ענק אבל פנים במרחק 10 מטר יהיו כתם. לפעמים מצלמת 2MP עם עדשת 6 מ״מ נותנת זיהוי טוב יותר ממצלמת 8MP רחבה.</p>
+  </div>
+  <div class="grid c2">
+    <article class="card">
+      <h3>מושגי איכות שחשובים באמת</h3>
+      <ul class="tight">
+        <li><strong>WDR (120dB):</strong> איזון בין אזור מואר לחשוך באותה תמונה — חובה מול דלת/חלון עם שמש.</li>
+        <li><strong>Starlight / ColorVu:</strong> חיישן רגיש + צמצם גדול (F1.0) — תמונה צבעונית גם בתאורה חלשה.</li>
+        <li><strong>IR חכם (Smart IR):</strong> מוריד עוצמה כשאדם קרוב, כדי לא "לשרוף" את הפנים בלבן.</li>
+        <li><strong>FPS:</strong> 25/30 תמונות בשנייה חלק; 12–15 FPS מספיק לרוב ההקלטות וחוסך אחסון.</li>
+        <li><strong>דחיסה H.265/H.265+:</strong> חוסכת 40–70% אחסון מול H.264 באותה איכות.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>טעויות מיקום נפוצות</h3>
+      <ul class="tight">
+        <li>מצלמה גבוהה מדי — רואים כובעים וקרחות, לא פנים. גובה מומלץ לזיהוי: 2.5–3.5 מטר.</li>
+        <li>מול שמש ישירה בלי WDR — צללית שחורה.</li>
+        <li>IR מול קיר קרוב או זכוכית — החזר שמסנוור את כל התמונה בלילה.</li>
+        <li>עדשה רחבה מדי לשטח גדול — "רואים הכול, לא מזהים כלום".</li>
+        <li>לא לבדוק את התמונה בלילה לפני סיום ההתקנה.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+<section id="storage" aria-labelledby="h-storage">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">7</span><h2 id="h-storage">אחסון וחישוב ימי הקלטה</h2></div>
+  <p class="sec-sub">השאלה שכל לקוח שואל: "כמה ימים אחורה אוכל לראות?" — הנה איך מחשבים נכון.</p>
+  <div class="card">
+    <h3>הנוסחה</h3>
+    <div class="codeblock" dir="ltr">GB per day = Cameras × Bitrate (Mbps) × 3600 × Hours ÷ 8 ÷ 1000
+Days       = Disk size (GB) ÷ GB per day</div>
+    <p>הגורם הקובע הוא <strong>קצב הביטים (Bitrate)</strong> של כל מצלמה — לא רק הרזולוציה. ערכים טיפוסיים בדחיסת H.265:</p>
+    <table class="resp">
+      <caption>קצב ביטים טיפוסי לפי רזולוציה (H.265, ‏25FPS)</caption>
+      <thead><tr><th scope="col">רזולוציה</th><th scope="col">Bitrate טיפוסי</th><th scope="col">GB ליום למצלמה (24 שעות)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2MP / 1080p</th><td data-label="Bitrate">2–4 Mbps</td><td data-label="GB ליום">כ־22–43 GB</td></tr>
+        <tr><th scope="row">4MP</th><td data-label="Bitrate">4–6 Mbps</td><td data-label="GB ליום">כ־43–65 GB</td></tr>
+        <tr><th scope="row">8MP / 4K</th><td data-label="Bitrate">8–12 Mbps</td><td data-label="GB ליום">כ־86–130 GB</td></tr>
+      </tbody>
+    </table>
+    <ul class="tight">
+      <li><strong>הקלטת תנועה (Motion):</strong> מקליטה רק כשיש תנועה — חוסכת 50–90% בבית שקט, הרבה פחות בחנות פעילה. סיכון: פספוס אירוע אם הרגישות נמוכה.</li>
+      <li><strong>הקלטה חכמה (אדם/רכב):</strong> מקליטה רציף אבל מסמנת אירועים, או מקליטה רק אירועים מסווגים — האיזון הטוב ביותר היום.</li>
+      <li><strong>H.265+ / Smart Codec:</strong> מוריד Bitrate דרמטית בסצנות סטטיות. לוודא תאימות עם נגן ההקלטות.</li>
+      <li>להשאיר תמיד מרווח: הדיסק בפועל קטן מהמוצהר (1TB ≈ ‏930GB שמישים), והמקליט שומר מקום למערכת.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>מחשבון ימי הקלטה</h3>
+    <form class="calc" id="storageForm">
+      <div class="field">
+        <label for="stCams">מספר מצלמות</label>
+        <input id="stCams" type="number" min="1" max="64" value="8" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="stRes">רזולוציה ודחיסה</label>
+        <select id="stRes">
+          <option value="2">2MP · H.265 (כ־2 Mbps)</option>
+          <option value="4" selected>4MP · H.265 (כ־4 Mbps)</option>
+          <option value="8">8MP/4K · H.265 (כ־8 Mbps)</option>
+          <option value="6">4MP · H.264 (כ־6 Mbps)</option>
+          <option value="12">8MP/4K · H.264 (כ־12 Mbps)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stHours">שעות הקלטה ביום</label>
+        <input id="stHours" type="number" min="1" max="24" value="24" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="stMotion">אחוז זמן עם תנועה <span class="hint">— 100% = הקלטה רציפה</span></label>
+        <select id="stMotion">
+          <option value="1" selected>100% — רציף</option>
+          <option value="0.6">60% — עסק פעיל</option>
+          <option value="0.35">35% — בית / משרד</option>
+          <option value="0.15">15% — מקום שקט</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="stDisk">נפח דיסק כולל (TB)</label>
+        <select id="stDisk">
+          <option value="1">1TB</option>
+          <option value="2">2TB</option>
+          <option value="4" selected>4TB</option>
+          <option value="6">6TB</option>
+          <option value="8">8TB</option>
+          <option value="12">12TB</option>
+          <option value="16">16TB</option>
+          <option value="24">24TB</option>
+        </select>
+      </div>
+    </form>
+    <div class="result" id="storageResult" role="status" aria-live="polite"></div>
+    <p class="hint" style="color:var(--muted)">החישוב מקורב ומניח ניצול דיסק של כ־92%. בפועל ה־Bitrate משתנה לפי כמות התנועה והפרטים בתמונה.</p>
+  </div>
+  <div class="grid c2">
+    <article class="card">
+      <h3>איזה דיסק לקנות?</h3>
+      <ul class="tight">
+        <li><strong>דיסק ייעודי למצלמות (Surveillance):</strong> בנוי לעבודה 24/7 וכתיבה רציפה ממספר מצלמות — לדוגמה סדרות WD Purple או Seagate SkyHawk.</li>
+        <li>דיסק מחשב רגיל ימות מהר בעבודה רציפה, ודיסק SMR עלול לגרום לקפיצות בהקלטה. לבחור CMR.</li>
+        <li>לבדוק במפרט המקליט: נפח מרבי לדיסק ומספר מפרצים.</li>
+        <li>SSD לא משתלם להקלטה שוטפת; מתאים רק למקליטים ניידים/רכב.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>RAID וגיבוי</h3>
+      <ul class="tight">
+        <li><strong>RAID 1 (מראה):</strong> שני דיסקים זהים — אחד מת, ההקלטות נשארות. חצי מהנפח "מבוזבז".</li>
+        <li><strong>RAID 5:</strong> מ־3 דיסקים ומעלה, סובל כשל של דיסק אחד עם פחות בזבוז.</li>
+        <li>רוב המקליטים הביתיים בלי RAID: דיסק מת = כל ההקלטות אבודות. לאירועים חשובים — לייצא מיד לקובץ.</li>
+        <li>אפשרות מתקדמת: גיבוי אוטומטי ל־NAS או לענן של אירועים מסומנים בלבד.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="callout info">
+    <strong class="t">דוגמה מהשטח</strong>
+    לקוח עם 8 מצלמות 4MP ודיסק 2TB התלונן שרואה רק 3 ימים אחורה. החישוב: 8 × ‏43GB = ‏344GB ליום, דיסק 2TB שמיש ≈ ‏1,840GB — כלומר כ־5 ימים ברציף, ופחות כשה־Bitrate עלה בלילה. הפתרון שהוצע: דיסק 6TB + הקלטת אירועי אדם/רכב — קיבל כ־3 שבועות.
+  </div>
+</section>
+
+<section id="network" aria-labelledby="h-network">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">8</span><h2 id="h-network">רשת, כתובות IP ופורטים</h2></div>
+  <p class="sec-sub">מערכת IP היא חלק מהרשת — תכנון כתובות נכון חוסך תקלות "המצלמה נעלמה".</p>
+  <div class="card">
+    <h3>תכנון כתובות IP למצלמות</h3>
+    <ul class="tight">
+      <li>לתת לכל מצלמה ולמקליט <strong>כתובת קבועה</strong>: או Static IP במצלמה, או הזמנת DHCP (Reservation) בראוטר לפי כתובת MAC. הזמנה בראוטר עדיפה — הכול מנוהל במקום אחד.</li>
+      <li>להקצות טווח מסודר, למשל <span class="mono">192.168.1.100–192.168.1.131</span> למצלמות ו־<span class="mono">192.168.1.99</span> למקליט — מחוץ לטווח ה־DHCP הרגיל של הראוטר כדי למנוע התנגשויות.</li>
+      <li><strong>התנגשות IP</strong> (שני מכשירים באותה כתובת) = מצלמה שמתנתקת וחוזרת לסירוגין. זו אחת התקלות הכי מתסכלות — והכי קלות למניעה.</li>
+      <li>במערכות גדולות: <strong>VLAN נפרד למצלמות</strong>, בלי גישה לאינטרנט, ורק המקליט מדבר עם הרשת הראשית. גם אבטחה וגם ביצועים.</li>
+      <li>מצלמות ב־PoE מובנה של NVR מקבלות לרוב כתובות מרשת פנימית נפרדת של המקליט (למשל <span class="mono">192.168.254.x</span>) — זה תקין, אבל אי אפשר לגשת אליהן ישירות מהמחשב בלי "Virtual Host".</li>
+    </ul>
+  </div>
+  <table class="resp">
+    <caption>פורטים נפוצים במערכות מצלמות (משתנה לפי יצרן — תמיד לוודא במפרט)</caption>
+    <thead><tr><th scope="col">פורט</th><th scope="col">שירות</th><th scope="col">למה משמש</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="mono">554</th><td data-label="שירות">RTSP</td><td data-label="שימוש">זרם הווידאו עצמו. כך VLC ותוכנות צד־שלישי מציגות מצלמה.</td></tr>
+      <tr><th scope="row" class="mono">80 / 443</th><td data-label="שירות">HTTP / HTTPS</td><td data-label="שימוש">ממשק הניהול בדפדפן. להעדיף 443 ולהחליף סיסמת ברירת מחדל.</td></tr>
+      <tr><th scope="row" class="mono">8000</th><td data-label="שירות">Hikvision SDK</td><td data-label="שימוש">חיבור תוכנת iVMS ואפליקציית Hik-Connect בגישה ישירה.</td></tr>
+      <tr><th scope="row" class="mono">37777</th><td data-label="שירות">Dahua TCP</td><td data-label="שימוש">חיבור תוכנת SmartPSS ואפליקציית DMSS בגישה ישירה.</td></tr>
+      <tr><th scope="row" class="mono">8899 / 80</th><td data-label="שירות">ONVIF</td><td data-label="שימוש">גילוי וחיבור מצלמות בין יצרנים (הפורט משתנה לפי יצרן).</td></tr>
+      <tr><th scope="row" class="mono">3702 UDP</th><td data-label="שירות">WS-Discovery</td><td data-label="שימוש">גילוי אוטומטי של מצלמות ONVIF ברשת המקומית.</td></tr>
+      <tr><th scope="row" class="mono">123 UDP</th><td data-label="שירות">NTP</td><td data-label="שימוש">סנכרון שעה — קריטי להקלטות ולחיבור ONVIF.</td></tr>
+      <tr><th scope="row" class="mono">25 / 587</th><td data-label="שירות">SMTP</td><td data-label="שימוש">שליחת התראות ותמונות במייל מהמקליט.</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <h3>בדיקות רשת מהירות מהשטח</h3>
+    <div class="codeblock" dir="ltr">ping 192.168.1.99            # Is the recorder alive?
+arp -a                       # Which MAC owns which IP?
+rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
+    <ul class="tight">
+      <li><span class="mono">ping</span> למקליט ולמצלמה — אם אין תשובה, הבעיה בחשמל/כבל/כתובת, לא בהגדרות הווידאו.</li>
+      <li>כלי הסריקה של היצרן (SADP של Hikvision, ConfigTool של Dahua) מוצא מצלמות ברשת גם כשכתובת ה־IP לא ידועה, ומאפשר הפעלה ואיפוס סיסמה.</li>
+      <li>נורת Link במתג: דולקת = יש חיבור פיזי; מהבהבת = עוברים נתונים; כבויה = כבל/חשמל/יציאה מתה.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="remote" aria-labelledby="h-remote">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">9</span><h2 id="h-remote">גישה מרחוק: P2P, DDNS ו־Port Forwarding</h2></div>
+  <p class="sec-sub">שלוש דרכים לראות את המצלמות מהטלפון מחוץ לבית — עם הבדלי אבטחה ונוחות גדולים.</p>
+  <div class="grid c3">
+    <article class="card">
+      <h3>P2P / ענן היצרן</h3>
+      <p>המקליט מתחבר החוצה לשרת היצרן, והאפליקציה (Hik-Connect, DMSS, Guarding Vision) מתחברת לאותו שרת. סורקים QR — וזה עובד.</p>
+      <ul class="tight">
+        <li><span class="yes">יתרונות:</span> בלי הגדרות ראוטר, עובד גם מאחורי CGNAT, הכי פשוט ללקוח.</li>
+        <li><span class="no">חסרונות:</span> תלות בשרתי היצרן, לפעמים איטי יותר, חובה חשבון וסיסמה חזקה.</li>
+        <li><strong>הבחירה המומלצת לרוב הבתים והעסקים הקטנים.</strong></li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>DDNS + Port Forwarding</h3>
+      <p>פותחים פורטים בראוטר אל המקליט, ושם DDNS קבוע עוקב אחרי כתובת ה־IP המשתנה של הבית.</p>
+      <ul class="tight">
+        <li><span class="yes">יתרונות:</span> חיבור ישיר ומהיר, בלי תלות בענן.</li>
+        <li><span class="no">חסרונות:</span> המקליט חשוף לאינטרנט — בוטים סורקים אותו תוך דקות. לא עובד מאחורי CGNAT.</li>
+        <li>אם בכל זאת: פורטים לא־סטנדרטיים, סיסמה חזקה, עדכוני קושחה. עדיף להימנע.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>VPN — הדרך הבטוחה</h3>
+      <p>מתחברים ב־VPN לרשת הבית/עסק (WireGuard / OpenVPN בראוטר), ואז ניגשים למקליט כאילו יושבים בבית.</p>
+      <ul class="tight">
+        <li><span class="yes">יתרונות:</span> המקליט לא חשוף בכלל לאינטרנט. האבטחה הטובה ביותר.</li>
+        <li><span class="no">חסרונות:</span> דורש ראוטר תומך והגדרה חד־פעמית, צעד נוסף לפני פתיחת האפליקציה.</li>
+        <li><strong>מומלץ לעסקים ולכל מי שמבין קצת ברשתות.</strong></li>
+      </ul>
+    </article>
+  </div>
+  <div class="callout bad">
+    <strong class="t">מה לא לעשות</strong>
+    לא לפתוח פורט 80/554/8000/37777 לאינטרנט עם סיסמת ברירת מחדל או סיסמה חלשה. מצלמות ומקליטים חשופים הם היעד מספר אחת של בוטנטים (כמו Mirai) — המכשיר עלול להפוך לחלק ממתקפת DDoS, והתמונות שלכם עלולות להופיע באתרים ציבוריים.
+  </div>
+  <div class="card">
+    <h3>מה זה CGNAT ולמה הגישה מרחוק לא עובדת?</h3>
+    <p>ספקי אינטרנט רבים (במיוחד בחיבורי סיב/סלולר) שמים את הלקוח מאחורי <strong>CGNAT</strong> — כתובת ה־IP החיצונית משותפת ללקוחות רבים, ואין כתובת ציבורית אמיתית בבית. במצב כזה Port Forwarding פשוט לא יעבוד, לא משנה כמה מגדירים נכון.</p>
+    <ul class="tight">
+      <li>בדיקה: משווים את כתובת ה־WAN בראוטר לכתובת שמראה אתר "what is my ip". שונות = CGNAT.</li>
+      <li>פתרונות: P2P של היצרן (עובד תמיד), בקשת IP קבוע/ציבורי מהספק (לפעמים בתשלום), או VPN עם שרת חיצוני.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="security" aria-labelledby="h-security">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">10</span><h2 id="h-security">אבטחת מערכת המצלמות</h2></div>
+  <p class="sec-sub">מצלמה היא מחשב קטן עם עדשה. מאבטחים אותה כמו מחשב.</p>
+  <div class="grid c2">
+    <article class="card">
+      <h3>חובה בכל התקנה</h3>
+      <ul class="tight">
+        <li>להחליף סיסמת ברירת מחדל של מקליט ומצלמות — סיסמה ארוכה וייחודית, לא 12345 ולא תאריך לידה.</li>
+        <li>לעדכן קושחה (Firmware) לגרסה האחרונה מהאתר הרשמי של היצרן בלבד.</li>
+        <li>לכבות UPnP בראוטר ובמקליט — הוא פותח פורטים לבד בלי לשאול.</li>
+        <li>לכבות שירותים לא נחוצים: Telnet, FTP, SNMP אם לא בשימוש.</li>
+        <li>להפעיל אימות דו־שלבי (2FA) בחשבון הענן של האפליקציה.</li>
+        <li>ליצור משתמש צפייה נפרד עם הרשאות מוגבלות — לא לתת לכולם את משתמש ה־Admin.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>רמה מתקדמת</h3>
+      <ul class="tight">
+        <li>VLAN נפרד למצלמות, בלי גישה לאינטרנט ובלי גישה למחשבי העסק.</li>
+        <li>גישה מרחוק רק דרך VPN או P2P — בלי Port Forwarding.</li>
+        <li>הגבלת גישה לפי כתובת IP (IP Filter) במצלמות שתומכות.</li>
+        <li>HTTPS לממשק הניהול, נעילת משתמש אחרי ניסיונות כושלים.</li>
+        <li>בדיקה תקופתית: מי מחובר, האם השעה נכונה, האם ההקלטה באמת עובדת.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="callout warn">
+    <strong class="t">פרטיות וחוק</strong>
+    מצלמות שמצלמות שטח ציבורי או של שכנים עלולות להפר את חוק הגנת הפרטיות. בעסקים נהוג לתלות שלט "המקום מצולם", להימנע מצילום שירותים/מלתחות, ולהגביל מי רואה הקלטות. המדריך אינו ייעוץ משפטי — במקרה של ספק, להתייעץ עם עורך דין.
+  </div>
+</section>
+<section id="install" aria-labelledby="h-install">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">11</span><h2 id="h-install">התקנה צעד־אחר־צעד</h2></div>
+  <p class="sec-sub">סדר עבודה שמבטיח שלא מפרקים קיר פעמיים.</p>
+  <div class="card">
+    <ol class="tight">
+      <li><strong>סקר מקדים:</strong> מה רוצים לראות ולזהות בכל נקודה? איפה החשמל והרשת? מה המרחקים? לצלם את המקום ולסמן נקודות.</li>
+      <li><strong>בחירת ציוד:</strong> מקליט עם ערוצים פנויים, מצלמות לפי עדשה וצורה, דיסק לפי ימי הקלטה נדרשים, מתג PoE לפי תקציב הספק.</li>
+      <li><strong>בדיקת שולחן (Bench Test):</strong> לחבר הכול על השולחן לפני ההתקנה — להפעיל, להגדיר סיסמאות, לוודא שכל מצלמה נותנת תמונה ומקליטה.</li>
+      <li><strong>תשתית:</strong> להשחיל כבלים בצינורות/תעלות, להשאיר לולאת שירות (Service Loop) של כ־30 ס״מ בכל קצה, לסמן כל כבל בשני הצדדים.</li>
+      <li><strong>התקנת מצלמות:</strong> לקבע היטב, לאטום חורי כניסה נגד מים (סיליקון/גומיות), לכוון זווית עם מסך/טלפון ביד.</li>
+      <li><strong>הגדרות מקליט:</strong> שעה ותאריך (NTP), לוח הקלטה, זיהוי תנועה/אדם, שמות מצלמות ברורים ("כניסה ראשית", לא "CAM 03").</li>
+      <li><strong>רשת וגישה מרחוק:</strong> כתובת קבועה למקליט, חיבור P2P לאפליקציית הלקוח, בדיקה מהטלפון על רשת סלולרית (לא Wi-Fi ביתי).</li>
+      <li><strong>בדיקת לילה:</strong> לחזור/לבדוק בערב שה־IR עובד, אין סנוור, והתמונה מזהה פנים.</li>
+      <li><strong>מסירה:</strong> להסביר ללקוח צפייה בהקלטות וייצוא קטע, למסור סיסמאות בצורה מסודרת, לתעד את ההתקנה.</li>
+    </ol>
+  </div>
+  <div class="callout ok">
+    <strong class="t">טיפ מקצועי</strong>
+    לצלם בטלפון את מסך ההגדרות ואת מיקום הכבלים לפני סגירת תקרות וקירות. בעוד שנה, כשתחזרו לתקלה, התמונות האלה שוות זהב.
+  </div>
+</section>
+
+<section id="trouble" aria-labelledby="h-trouble">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">12</span><h2 id="h-trouble">תקלות נפוצות ופתרון צעד־אחר־צעד</h2></div>
+  <p class="sec-sub">שיטת העבודה: מהפשוט למורכב — חשמל, כבל, רשת, הגדרות. לא לקפוץ ישר לאיפוס.</p>
+
+  <details>
+    <summary>אין תמונה ממצלמה אחת (מסך שחור / "No Video")</summary>
+    <div class="body">
+      <ol class="tight">
+        <li>לבדוק חשמל: נורת IR דולקת בחושך? נורת Link במתג? במצלמה אנלוגית — למדוד 12V במחבר.</li>
+        <li>להחליף כבל/יציאה: לחבר את המצלמה לערוץ/יציאה שעובדים. הבעיה עברה עם המצלמה = מצלמה. נשארה בערוץ = כבל/ערוץ.</li>
+        <li>אנלוגי: לבדוק מחבר BNC — חוט מרכזי קצר או סיכוך שנוגע במרכז = קצר. לחבר מחדש.</li>
+        <li>אנלוגי: לוודא שהתקן (AHD/TVI/CVI) של המצלמה תואם למקליט.</li>
+        <li>IP: <span class="mono">ping</span> לכתובת המצלמה. אין תשובה = חשמל/כבל/כתובת. יש תשובה = בעיית סיסמה/ONVIF/פרוטוקול במקליט.</li>
+        <li>IP: לבדוק שהמצלמה לא קיבלה כתובת חדשה מה־DHCP אחרי הפסקת חשמל.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>כל המצלמות נעלמו / המקליט לא נדלק</summary>
+    <div class="body">
+      <ol class="tight">
+        <li>לבדוק שקע, ספק כוח ומתג הפעלה. ספק חלש/מת הוא הסיבה מספר אחת.</li>
+        <li>לנתק את הדיסק ולנסות להדליק — דיסק מקצר עלול להפיל את כל המקליט.</li>
+        <li>צפצוף בהדלקה = בדרך כלל שגיאת דיסק או מאוורר. לבדוק יומן אירועים (Log).</li>
+        <li>אם המקליט נדלק אבל אין תמונה במסך: לבדוק כבל HDMI, ורזולוציית יציאה שהמסך לא תומך בה (לאפס דרך כפתור/תפריט).</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>המצלמה מתנתקת וחוזרת לסירוגין</summary>
+    <div class="body">
+      <ul class="tight">
+        <li><strong>נפילת מתח בלילה:</strong> IR נדלק → צריכה עולה → מתח צונח בכבל ארוך/דק. פתרון: כבל עבה, ספק קרוב, PoE תקני.</li>
+        <li><strong>תקציב PoE חריג:</strong> המתג מפיל יציאות כשהסך עובר את התקציב. לחשב מחדש עם המחשבון למעלה.</li>
+        <li><strong>התנגשות IP:</strong> שני מכשירים באותה כתובת. לבדוק <span class="mono">arp -a</span> ולסדר כתובות קבועות.</li>
+        <li><strong>מחבר רופף/מחומצן:</strong> במיוחד בחוץ. לחתוך וללחוץ מחדש, לאטום.</li>
+        <li><strong>חום:</strong> מצלמה/מתג בעליית גג לוהטת מתאפסים בצהריים. לאוורר או להזיז.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>תמונה מטושטשת / לא בפוקוס</summary>
+    <div class="body">
+      <ol class="tight">
+        <li>לנקות עדשה וכיפה — אבק, טביעות אצבע וקורי עכביש הם הסיבה הנפוצה ביותר.</li>
+        <li>להסיר מדבקת הגנה שנשארה על העדשה מההתקנה.</li>
+        <li>בעדשה מתכווננת: לכוון פוקוס ביום, ואז לבדוק גם בלילה (פוקוס משתנה מעט ב־IR).</li>
+        <li>לבדוק שהזרם המשני לא מוצג במקום הראשי במסך מלא.</li>
+        <li>רטיבות בתוך הכיפה = אטם פגום. לייבש, להחליף שקית סיליקה־ג׳ל, לאטום מחדש.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>בלילה התמונה לבנה/מסנוורת או שחורה לגמרי</summary>
+    <div class="body">
+      <ul class="tight">
+        <li><strong>לבן מסנוור:</strong> IR מחזיר מקיר קרוב, זכוכית, גגון או כיפת פלסטיק מלוכלכת/שרוטה. להרחיק מהקיר, לנקות, לכוון מחדש.</li>
+        <li><strong>שחור לגמרי:</strong> ה־IR לא נדלק (חשמל חלש), או המצלמה תקועה במצב יום. לבדוק הגדרת Day/Night = Auto.</li>
+        <li>פנים "שרופות" בלבן מקרוב: להפעיל Smart IR או להוריד עוצמת IR.</li>
+        <li>חרקים וקורים מול העדשה מוארים ב־IR ונראים ככתמים ענקיים — לנקות ולהרחיק תאורה מהמצלמה.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>הדיסק מלא / לא מזוהה / אין הקלטות</summary>
+    <div class="body">
+      <ol class="tight">
+        <li>לבדוק בהגדרות: הקלטה במעגליות (Overwrite) מופעלת? אם לא — הדיסק מתמלא וההקלטה נעצרת.</li>
+        <li>לבדוק סטטוס דיסק: תקין / שגיאה / לא מזוהה. דיסק שלא מזוהה: כבל SATA, חשמל, או דיסק מת.</li>
+        <li>דיסק חדש חייב אתחול (Format) מתוך המקליט לפני הקלטה.</li>
+        <li>לבדוק שלוח ההקלטה מוגדר (24/7 או תנועה) ושהערוצים מסומנים להקלטה.</li>
+        <li>שעה שגויה במקליט גורמת לחיפוש הקלטות "ריק" — לסנכרן NTP ולחפש שוב.</li>
+        <li>דיסק שעושה קליקים = גוסס. להחליף מיד, ולייצא הקלטות חשובות לפני שימות לגמרי.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>אין גישה מרחוק מהטלפון</summary>
+    <div class="body">
+      <ol class="tight">
+        <li>לבדוק בתוך הבית על Wi-Fi: עובד? אז המקליט תקין והבעיה בדרך החוצה.</li>
+        <li>לבדוק שהמקליט מחובר לאינטרנט: כתובת IP, שער (Gateway) ו־DNS תקינים; סטטוס P2P = Online.</li>
+        <li>הוחלף ראוטר/ספק? כתובות השתנו — לעדכן כתובת קבועה והגדרות רשת במקליט.</li>
+        <li>ב־Port Forwarding: לבדוק CGNAT (ראו פרק גישה מרחוק) ושהפורטים באמת פתוחים.</li>
+        <li>לעדכן אפליקציה וקושחה — שירותי ענן ישנים נסגרים עם הזמן.</li>
+        <li>לבדוק שהחשבון באפליקציה הוא אותו חשבון שאליו קושר המכשיר.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>פסים, רעשים או תמונה רועדת (אנלוגי)</summary>
+    <div class="body">
+      <ul class="tight">
+        <li><strong>לולאת הארקה (Ground Loop):</strong> פסים נעים לאט בתמונה — ספקי חשמל בנקודות שונות. פתרון: ספק מרכזי אחד, או מבודד וידאו (Ground Loop Isolator).</li>
+        <li>כבל וידאו צמוד לכבל חשמל חזק לאורך הדרך = רעשים. להפריד מסלולים.</li>
+        <li>מחבר BNC עם מגע רופף או חמצון — לחבר מחדש.</li>
+        <li>ספק 12V זול עם אדוות (Ripple) — להחליף לספק איכותי מיוצב.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>שכחתי סיסמת מקליט/מצלמה</summary>
+    <div class="body">
+      <ul class="tight">
+        <li>במקליטים מודרניים יש שחזור דרך מייל/שאלות אבטחה שהוגדרו בהפעלה הראשונה.</li>
+        <li>כלי היצרן (SADP / ConfigTool) מייצא קובץ/קוד לאיפוס דרך התמיכה או החשבון המקושר.</li>
+        <li>בחלק מהמצלמות יש כפתור Reset פיזי: לחיצה ארוכה (10–15 שניות) כשהמצלמה מחוברת לחשמל מחזירה להגדרות יצרן.</li>
+        <li>איפוס מוחק הגדרות — לתעד לפני, ולהגדיר מחדש סיסמה חזקה ולשמור במקום בטוח.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="choose" aria-labelledby="h-choose">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">13</span><h2 id="h-choose">בחירת מערכת לפי תרחיש</h2></div>
+  <p class="sec-sub">נקודות פתיחה מעשיות — תמיד להתאים למקום הספציפי.</p>
+  <table class="resp">
+    <caption>המלצות מערכת לפי סוג האתר</caption>
+    <thead><tr><th scope="col">תרחיש</th><th scope="col">מערכת מומלצת</th><th scope="col">דגשים</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">דירה / בית פרטי</th><td data-label="מערכת">NVR ‏4–8 ערוצים, מצלמות IP ‏4MP, דיסק 2–4TB</td><td data-label="דגשים">PoE מובנה או מתג קטן, P2P לטלפון, זיהוי אדם כדי להפחית התראות שווא.</td></tr>
+      <tr><th scope="row">חנות / עסק קטן</th><td data-label="מערכת">NVR ‏8–16 ערוצים, 4MP, דיסק 4–6TB</td><td data-label="דגשים">מצלמה מעל קופה עם מיקרופון, WDR בכניסה, משתמש צפייה מוגבל לעובדים, שלט "המקום מצולם".</td></tr>
+      <tr><th scope="row">שדרוג מערכת אנלוגית</th><td data-label="מערכת">XVR + שילוב מצלמות קיימות וחדשות</td><td data-label="דגשים">לבדוק תקני מצלמות קיימות, להחליף ספקים ישנים, להוסיף IP בנקודות הקריטיות.</td></tr>
+      <tr><th scope="row">מחסן / חניון / שטח גדול</th><td data-label="מערכת">NVR ‏16–32 ערוצים, מצלמות 4–8MP, PTZ בנקודות מפתח</td><td data-label="דגשים">סיב אופטי למרחקים, VLAN נפרד, RAID, גישה ב־VPN, תאורת IR חזקה או תאורת שטח.</td></tr>
+      <tr><th scope="row">תקציב מינימלי</th><td data-label="מערכת">ערכת DVR/XVR אנלוגית 4 מצלמות</td><td data-label="דגשים">לוודא דיסק ייעודי למצלמות ולא דיסק מחשב, ספק מרכזי איכותי, כבל סיאמי נחושת.</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <h3>צ׳קליסט סיום התקנה</h3>
+    <ul class="checklist">
+      <li>כל המצלמות נותנות תמונה חדה, ביום ובלילה, בזווית הנכונה</li>
+      <li>ההקלטה עובדת בפועל — ניגנתי הקלטה מהשעה האחרונה</li>
+      <li>שעה ותאריך נכונים ומסונכרנים (NTP)</li>
+      <li>סיסמאות הוחלפו ונמסרו ללקוח בצורה מסודרת</li>
+      <li>גישה מרחוק נבדקה מהטלפון על רשת סלולרית</li>
+      <li>שמות מצלמות ברורים, לוח הקלטה וזיהוי תנועה/אדם מוגדרים</li>
+      <li>כבלים מסומנים, מחברים אטומים בחוץ, לולאות שירות קיימות</li>
+      <li>הלקוח יודע לצפות בהקלטות ולייצא קטע וידאו</li>
+    </ul>
+  </div>
+</section>
+
+<section id="glossary" aria-labelledby="h-glossary">
+  <div class="sec-head"><span class="sec-num" aria-hidden="true">14</span><h2 id="h-glossary">מילון מונחים וקיצורים</h2></div>
+  <p class="sec-sub">כל הקיצורים שתפגשו במפרטים ובשטח.</p>
+  <div class="card">
+    <table class="resp">
+      <caption>מונחים נפוצים במערכות מצלמות</caption>
+      <thead><tr><th scope="col">מונח</th><th scope="col">משמעות</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="mono">CCTV</th><td data-label="משמעות">Closed-Circuit Television — מערכת מצלמות סגורה.</td></tr>
+        <tr><th scope="row" class="mono">DVR / NVR / XVR</th><td data-label="משמעות">מקליט אנלוגי / מקליט IP / מקליט היברידי.</td></tr>
+        <tr><th scope="row" class="mono">PoE</th><td data-label="משמעות">Power over Ethernet — חשמל על כבל הרשת.</td></tr>
+        <tr><th scope="row" class="mono">ONVIF</th><td data-label="משמעות">תקן תאימות בין מצלמות IP ומקליטים מיצרנים שונים.</td></tr>
+        <tr><th scope="row" class="mono">RTSP</th><td data-label="משמעות">פרוטוקול הזרמת וידאו, פורט 554.</td></tr>
+        <tr><th scope="row" class="mono">Bitrate</th><td data-label="משמעות">קצב הביטים של הווידאו (Mbps) — קובע איכות, רוחב־פס ואחסון.</td></tr>
+        <tr><th scope="row" class="mono">H.264 / H.265</th><td data-label="משמעות">תקני דחיסת וידאו. H.265 חוסך כחצי מהאחסון.</td></tr>
+        <tr><th scope="row" class="mono">WDR</th><td data-label="משמעות">Wide Dynamic Range — איזון בין אזורים מוארים וחשוכים.</td></tr>
+        <tr><th scope="row" class="mono">IR</th><td data-label="משמעות">Infra-Red — תאורת לילה אינפרה־אדומה, בלתי נראית לעין.</td></tr>
+        <tr><th scope="row" class="mono">PTZ</th><td data-label="משמעות">Pan-Tilt-Zoom — מצלמה מסתובבת עם זום ממונע.</td></tr>
+        <tr><th scope="row" class="mono">P2P</th><td data-label="משמעות">חיבור מרחוק דרך שרתי היצרן בלי פתיחת פורטים.</td></tr>
+        <tr><th scope="row" class="mono">DDNS</th><td data-label="משמעות">שם קבוע שמתעדכן כשכתובת ה־IP של הבית משתנה.</td></tr>
+        <tr><th scope="row" class="mono">CGNAT</th><td data-label="משמעות">כתובת חיצונית משותפת של הספק — חוסם Port Forwarding.</td></tr>
+        <tr><th scope="row" class="mono">Balun</th><td data-label="משמעות">ממיר אות וידאו אנלוגי לכבל רשת (זוג שזור) ולהפך.</td></tr>
+        <tr><th scope="row" class="mono">UTC</th><td data-label="משמעות">שליטה בתפריט מצלמה אנלוגית דרך כבל הווידאו עצמו.</td></tr>
+        <tr><th scope="row" class="mono">RAID</th><td data-label="משמעות">שילוב דיסקים לשרידות: כשל דיסק אחד לא מוחק הקלטות.</td></tr>
+        <tr><th scope="row" class="mono">VLAN</th><td data-label="משמעות">רשת וירטואלית נפרדת — בידוד המצלמות משאר הרשת.</td></tr>
+        <tr><th scope="row" class="mono">FPS</th><td data-label="משמעות">Frames Per Second — תמונות בשנייה. 25 = חלק לגמרי.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details>
+    <summary>שאלות נפוצות</summary>
+    <div class="body">
+      <p><strong>אפשר לחבר מצלמת IP ל־DVR?</strong> לא ישירות — DVR מקבל רק אנלוגי. ב־XVR היברידי אפשר, במספר הערוצים שהמפרט מאפשר.</p>
+      <p><strong>אפשר לראות מצלמות בלי אינטרנט?</strong> כן — על מסך מחובר למקליט או מהרשת המקומית. אינטרנט נדרש רק לצפייה מחוץ לבית ולהתראות.</p>
+      <p><strong>כמה חשמל צורכת מערכת מצלמות?</strong> מערכת ביתית טיפוסית של 4 מצלמות + מקליט: כ־30–50W, כלומר כ־25–35 קוט״ש בחודש.</p>
+      <p><strong>מה עדיף, הקלטה רציפה או תנועה?</strong> בעסק: רציפה עם סימון אירועים. בבית: אירועי אדם/רכב חוסכים אחסון ומפחיתים התראות שווא.</p>
+      <p><strong>האם מצלמת Wi-Fi היא תחליף?</strong> לנוחות נקודתית כן, אבל לחיבור יציב ואמין לאורך שנים כבל ו־PoE עדיפים — בלי תלות בקליטה ובלי סוללות.</p>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer>
+  <p>מדריך מצלמות אבטחה — DVR · NVR · XVR · PoE · גישה מרחוק ואבטחה</p>
+  <p class="credit">Created by Liviu Holivia</p>
+</footer>
+</div>
+<button id="toTop" type="button" aria-label="חזרה לראש העמוד">↑</button>
+<script>
+(function(){
+  "use strict";
+  function fmt(n, d){
+    return n.toLocaleString("he-IL",{minimumFractionDigits:d||0, maximumFractionDigits:d||0});
+  }
+  /* ---------- Storage calculator ---------- */
+  var stIds = ["stCams","stRes","stHours","stMotion","stDisk"];
+  function calcStorage(){
+    var cams = Math.max(1, parseFloat(document.getElementById("stCams").value) || 1);
+    var mbps = parseFloat(document.getElementById("stRes").value);
+    var hours = Math.min(24, Math.max(1, parseFloat(document.getElementById("stHours").value) || 24));
+    var motion = parseFloat(document.getElementById("stMotion").value);
+    var diskTB = parseFloat(document.getElementById("stDisk").value);
+    var gbPerDay = cams * mbps * 3600 * hours * motion / 8 / 1000;
+    var usableGB = diskTB * 1000 * 0.92;
+    var days = usableGB / gbPerDay;
+    var daysText = days >= 2 ? fmt(Math.floor(days)) + " ימים" : fmt(days,1) + " ימים";
+    document.getElementById("storageResult").innerHTML =
+      '<span class="big">' + daysText + ' של הקלטה</span>' +
+      fmt(cams) + ' מצלמות · ' + fmt(gbPerDay) + ' GB ליום · דיסק ' + fmt(diskTB) +
+      'TB (כ־' + fmt(usableGB) + ' GB שמישים)' +
+      (days < 7 ? '<br><strong>שימו לב:</strong> פחות משבוע הקלטה — מומלץ דיסק גדול יותר או הקלטת אירועים.' : '');
+  }
+  stIds.forEach(function(id){
+    document.getElementById(id).addEventListener("input", calcStorage);
+    document.getElementById(id).addEventListener("change", calcStorage);
+  });
+  calcStorage();
+
+  /* ---------- PoE calculator ---------- */
+  var poeIds = ["poeCams","poeWatts","poeBudget","poeMargin"];
+  function calcPoe(){
+    var cams = Math.max(1, parseFloat(document.getElementById("poeCams").value) || 1);
+    var watts = Math.max(0, parseFloat(document.getElementById("poeWatts").value) || 0);
+    var budget = Math.max(1, parseFloat(document.getElementById("poeBudget").value) || 1);
+    var margin = parseFloat(document.getElementById("poeMargin").value);
+    var need = cams * watts;
+    var needMargin = need * (1 + margin);
+    var pct = Math.round(need / budget * 100);
+    var verdict;
+    if (needMargin <= budget) {
+      verdict = '<strong style="color:var(--ok-line)">תקין ✓</strong> — נשאר מרווח של ' + fmt(budget - needMargin) + 'W מעבר למרווח הביטחון.';
+    } else if (need <= budget) {
+      verdict = '<strong style="color:var(--warn-line)">גבולי ⚠</strong> — יעבוד, אבל בלי מרווח ביטחון מספיק. בלילה קר או עם מצלמה נוספת עלולות להיות ניתוקים.';
+    } else {
+      verdict = '<strong style="color:var(--bad-line)">חריגה ✗</strong> — חסרים ' + fmt(need - budget) + 'W. צריך מתג עם תקציב גדול יותר או פיצול לשני מתגים.';
+    }
+    document.getElementById("poeResult").innerHTML =
+      '<span class="big">' + fmt(need) + 'W מתוך ' + fmt(budget) + 'W (' + pct + '%)</span>' +
+      fmt(cams) + ' מצלמות × ' + fmt(watts, watts % 1 ? 1 : 0) + 'W = ' + fmt(need) +
+      'W · עם מרווח ביטחון: ' + fmt(Math.ceil(needMargin)) + 'W<br>' + verdict;
+  }
+  poeIds.forEach(function(id){
+    document.getElementById(id).addEventListener("input", calcPoe);
+    document.getElementById(id).addEventListener("change", calcPoe);
+  });
+  calcPoe();
+
+  /* ---------- Search ---------- */
+  var q = document.getElementById("q");
+  var status = document.getElementById("searchStatus");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  function runSearch(){
+    var term = q.value.trim().toLowerCase();
+    if (!term) {
+      sections.forEach(function(s){ s.hidden = false; });
+      status.textContent = "";
+      return;
+    }
+    var shown = 0;
+    sections.forEach(function(s){
+      var match = s.textContent.toLowerCase().indexOf(term) !== -1;
+      s.hidden = !match;
+      if (match) shown++;
+    });
+    status.textContent = shown
+      ? "נמצאו " + shown + " פרקים שמכילים את החיפוש."
+      : "לא נמצאו תוצאות. נסו מילה אחרת, למשל: PoE, פורט, דיסק, תקלה.";
+  }
+  q.addEventListener("input", runSearch);
+  document.getElementById("clearSearch").addEventListener("click", function(){
+    q.value = "";
+    runSearch();
+    q.focus();
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    if (window.scrollY > 700) { toTop.classList.add("show"); }
+    else { toTop.classList.remove("show"); }
+  }, {passive:true});
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+    document.getElementById("main").focus({preventScroll:true});
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
+</html>
