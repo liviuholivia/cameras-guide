@@ -86,7 +86,12 @@ nav.toc a{
   background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;
 }
 nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
-section{margin-top:44px;scroll-margin-top:120px}
+section{margin-top:44px;scroll-margin-top:128px}
+main{scroll-margin-top:128px}
+@media(max-width:760px){
+  nav.toc{position:static}
+  section,main{scroll-margin-top:16px}
+}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .sec-num{
   flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
@@ -109,8 +114,15 @@ ul.tight li,ol.tight li{margin:.3em 0}
 .callout.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok-ink)}
 .callout.bad{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
 .callout.info{background:var(--card2);border-color:var(--accent);color:var(--ink)}
-code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.94em}
-.codeblock{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:16px 18px;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.7;margin:12px 0}
+code,.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;direction:ltr;unicode-bidi:embed;font-size:.94em;overflow-wrap:anywhere}
+.codeblock{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.7;margin:12px 0}
+.pins{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.pins{grid-template-columns:repeat(2,1fr)}}
+.pins li{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.pin-num{display:block;font-family:"Rubik",sans-serif;font-weight:900;font-size:1.15rem;color:var(--accent)}
+.swatch{display:block;width:44px;height:16px;margin:8px auto;border:1.5px solid var(--muted);border-radius:5px}
+.pin-name{display:block;font-weight:700;font-size:.92rem;line-height:1.4}
+.pin-name .en{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--muted);display:block}
 table{width:100%;border-collapse:collapse;margin:12px 0;background:var(--card)}
 caption{text-align:right;font-weight:800;padding:8px 2px}
 th,td{border:1px solid var(--line);padding:11px 13px;text-align:right;vertical-align:top}
@@ -125,8 +137,37 @@ tbody th{background:var(--card2)}
   table.resp td::before{content:attr(data-label);display:block;font-weight:800;color:var(--accent);font-size:.88rem;margin-bottom:2px}
 }
 .diagram{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:14px 0}
-.diagram figcaption{color:var(--muted);margin-top:10px;font-size:.95rem}
-.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{color:var(--muted);margin-top:12px;font-size:.95rem}
+.diagram-label{font-family:"Rubik",sans-serif;font-weight:900;font-size:1.08rem;margin:14px 0 8px}
+.diagram-label:first-child{margin-top:0}
+.flow{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:8px}
+.flow .box{flex:1;display:grid;place-items:center;text-align:center;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:14px 8px;font-weight:700;line-height:1.4}
+.flow .box.main{border-color:var(--accent);font-weight:900}
+.flow .link{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.85rem;font-weight:700;line-height:1.35;min-width:64px}
+.flow .link .arrow{color:var(--accent);font-size:1.5rem;font-weight:900;line-height:1}
+@media(max-width:680px){
+  .flow{flex-direction:column}
+  .flow .box{padding:12px}
+  .flow .link{min-width:0;padding:2px 0}
+  .flow .link .arrow{transform:rotate(-90deg)}
+}
+.result .verdict-ok{color:var(--ok-ink)}
+.result .verdict-warn{color:var(--warn-ink)}
+.result .verdict-bad{color:var(--bad-ink)}
+.field input[aria-invalid="true"]{border-color:var(--bad-line)}
+@media(forced-colors:active){
+  .hero h1 .grad{color:CanvasText;background:none}
+  .sec-num,.btn,#toTop{border:2px solid ButtonText}
+  .swatch{forced-color-adjust:none}
+}
+@media print{
+  nav.toc,.searchbox,#toTop,.skip{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.diagram,details{box-shadow:none;break-inside:avoid}
+  details .body{display:block}
+  summary::after{display:none}
+  section{margin-top:24px}
+}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 summary{cursor:pointer;font-weight:800;padding:16px 20px;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -179,13 +220,15 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
     <li>DVR מול NVR מול XVR</li><li>PoE ותקציב הספק</li><li>BNC ו־RJ45</li>
     <li>אחסון וימי הקלטה</li><li>פורטים וגישה מרחוק</li><li>תקלות ופתרונות</li>
   </ul>
-  <div class="searchbox" role="search">
+  <div class="searchbox" role="search" aria-label="חיפוש במדריך">
     <label for="q">חיפוש במדריך</label>
     <div class="searchrow">
       <input id="q" type="search" placeholder="לדוגמה: PoE, פורט 554, אין תמונה, דיסק מלא…" autocomplete="off" aria-describedby="searchStatus">
       <button class="btn secondary" id="clearSearch" type="button">ניקוי</button>
     </div>
-    <p id="searchStatus" role="status" aria-live="polite"></p>
+    <p id="searchStatus"></p>
+    <p class="sr-only" id="searchLive" role="status" aria-live="polite"></p>
+    <noscript><p>החיפוש והמחשבונים דורשים JavaScript. כל תוכן המדריך זמין גם בלי חיפוש — גללו או השתמשו בתוכן העניינים.</p></noscript>
   </div>
 </header>
 
@@ -223,43 +266,24 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
     <p>ההבדל המהותי בין סוגי המערכות הוא <strong>איפה הווידאו הופך לדיגיטלי</strong>: במערכת אנלוגית זה קורה בתוך המקליט (DVR), ובמערכת IP זה קורה כבר בתוך המצלמה עצמה — והמקליט (NVR) רק מקבל זרם דיגיטלי מוכן דרך הרשת.</p>
   </div>
   <figure class="diagram">
-    <svg viewBox="0 0 900 300" role="img" aria-labelledby="diagTitle diagDesc">
-      <title id="diagTitle">תרשים: מערכת אנלוגית מול מערכת IP</title>
-      <desc id="diagDesc">למעלה: מצלמות אנלוגיות מחוברות בכבל קואקס עם מחבר BNC וכבל חשמל נפרד אל DVR. למטה: מצלמות IP מחוברות בכבל רשת אחד עם PoE אל מתג ומשם אל NVR וראוטר.</desc>
-      <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
-        </marker>
-      </defs>
-      <g font-family="Assistant,sans-serif" font-size="17" fill="currentColor">
-        <text x="880" y="34" text-anchor="end" font-weight="800">אנלוגי — DVR</text>
-        <rect x="700" y="52" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="790" y="86" text-anchor="middle">מצלמה אנלוגית</text>
-        <rect x="360" y="52" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="450" y="86" text-anchor="middle" font-weight="800">DVR + דיסק</text>
-        <rect x="40" y="52" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="130" y="86" text-anchor="middle">מסך / טלפון</text>
-        <line x1="700" y1="72" x2="546" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="623" y="62" text-anchor="middle" font-size="14">קואקס BNC</text>
-        <line x1="700" y1="96" x2="546" y2="96" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="623" y="118" text-anchor="middle" font-size="14">חשמל 12V נפרד</text>
-        <line x1="360" y1="80" x2="226" y2="80" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="880" y="176" text-anchor="end" font-weight="800">IP — NVR</text>
-        <rect x="700" y="194" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="790" y="228" text-anchor="middle">מצלמת IP</text>
-        <rect x="470" y="194" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="560" y="228" text-anchor="middle">מתג PoE</text>
-        <rect x="240" y="194" width="180" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="330" y="228" text-anchor="middle" font-weight="800">NVR + דיסק</text>
-        <rect x="20" y="194" width="170" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="105" y="228" text-anchor="middle">ראוטר / אינטרנט</text>
-        <line x1="700" y1="222" x2="656" y2="222" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="678" y="212" text-anchor="middle" font-size="13">RJ45</text>
-        <line x1="470" y1="222" x2="426" y2="222" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
-        <line x1="240" y1="222" x2="196" y2="222" stroke="currentColor" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="450" y="288" text-anchor="middle" font-size="15">ב־IP כבל רשת אחד מעביר גם וידאו וגם חשמל (PoE). באנלוגי צריך שני כבלים לכל מצלמה.</text>
-      </g>
-    </svg>
+    <p class="diagram-label">אנלוגי — DVR</p>
+    <ol class="flow">
+      <li class="box">מצלמה אנלוגית</li>
+      <li class="link"><span>קואקס BNC</span><span class="arrow" aria-hidden="true">←</span><span>חשמל 12V נפרד</span></li>
+      <li class="box main">DVR + דיסק</li>
+      <li class="link"><span class="arrow" aria-hidden="true">←</span></li>
+      <li class="box">מסך / טלפון</li>
+    </ol>
+    <p class="diagram-label">IP — NVR</p>
+    <ol class="flow">
+      <li class="box">מצלמת IP</li>
+      <li class="link"><span>כבל רשת RJ45</span><span class="arrow" aria-hidden="true">←</span><span>וידאו + חשמל (PoE)</span></li>
+      <li class="box">מתג PoE</li>
+      <li class="link"><span class="arrow" aria-hidden="true">←</span></li>
+      <li class="box main">NVR + דיסק</li>
+      <li class="link"><span class="arrow" aria-hidden="true">←</span></li>
+      <li class="box">ראוטר / אינטרנט</li>
+    </ol>
     <figcaption>ההבדל בתשתית: אנלוגי = כבל וידאו + כבל חשמל לכל מצלמה. IP עם PoE = כבל רשת אחד לכל מצלמה.</figcaption>
   </figure>
 </section>
@@ -422,11 +446,11 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
       </div>
       <div class="field">
         <label for="poeWatts">צריכה מרבית למצלמה (W) <span class="hint">— מהמפרט, כולל IR בלילה</span></label>
-        <input id="poeWatts" type="number" min="1" max="90" step="0.5" value="9" inputmode="decimal">
+        <input id="poeWatts" type="number" min="0.1" max="90" step="0.1" value="9" inputmode="decimal">
       </div>
       <div class="field">
         <label for="poeBudget">תקציב ההספק של המתג / NVR (W)</label>
-        <input id="poeBudget" type="number" min="1" max="2000" value="96" inputmode="numeric">
+        <input id="poeBudget" type="number" min="1" max="2000" step="any" value="96" inputmode="decimal">
       </div>
       <div class="field">
         <label for="poeMargin">מרווח ביטחון</label>
@@ -437,7 +461,8 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
         </select>
       </div>
     </form>
-    <div class="result" id="poeResult" role="status" aria-live="polite"></div>
+    <div class="result" id="poeResult"><span class="big">72W מתוך 96W (75%)</span>8 מצלמות × 9W = 72W · עם מרווח ביטחון: 86.4W<br><strong class="verdict-ok">תקין ✓</strong> — נשאר מרווח של 9.6W מעבר למרווח הביטחון.</div>
+    <p class="sr-only" id="poeLive" role="status" aria-live="polite"></p>
   </div>
   <div class="callout warn">
     <strong class="t">זהירות: מזרק PoE פסיבי</strong>
@@ -470,9 +495,17 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
   </div>
   <div class="card">
     <h3>סדר צבעים T568B (הנפוץ בישראל)</h3>
-    <div class="codeblock" dir="ltr">Pin:  1        2        3       4       5        6       7        8
-      White/   Orange   White/  Blue    White/   Green   White/   Brown
-      Orange            Green           Blue              Brown</div>
+    <p>מפין 1 עד פין 8:</p>
+    <ol class="pins" dir="ltr" aria-label="סדר צבעי החוטים בתקן T568B, מפין 1 עד פין 8">
+        <li><span class="pin-num">1</span><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#f97316 50%)" aria-hidden="true"></span><span class="pin-name">לבן / כתום<span class="en">White / Orange</span></span></li>
+        <li><span class="pin-num">2</span><span class="swatch" style="background:#f97316" aria-hidden="true"></span><span class="pin-name">כתום<span class="en">Orange</span></span></li>
+        <li><span class="pin-num">3</span><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#16a34a 50%)" aria-hidden="true"></span><span class="pin-name">לבן / ירוק<span class="en">White / Green</span></span></li>
+        <li><span class="pin-num">4</span><span class="swatch" style="background:#2563eb" aria-hidden="true"></span><span class="pin-name">כחול<span class="en">Blue</span></span></li>
+        <li><span class="pin-num">5</span><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#2563eb 50%)" aria-hidden="true"></span><span class="pin-name">לבן / כחול<span class="en">White / Blue</span></span></li>
+        <li><span class="pin-num">6</span><span class="swatch" style="background:#16a34a" aria-hidden="true"></span><span class="pin-name">ירוק<span class="en">Green</span></span></li>
+        <li><span class="pin-num">7</span><span class="swatch" style="background:linear-gradient(90deg,#ffffff 50%,#92400e 50%)" aria-hidden="true"></span><span class="pin-name">לבן / חום<span class="en">White / Brown</span></span></li>
+        <li><span class="pin-num">8</span><span class="swatch" style="background:#92400e" aria-hidden="true"></span><span class="pin-name">חום<span class="en">Brown</span></span></li>
+    </ol>
     <p>כלל אצבע לזכירה: <strong>כתום, ירוק, כחול, חום</strong> — כשהלבן־מעורבב בא לפני הצבע המלא, חוץ מהכחול והחום שנמצאים באמצע ובסוף. אחרי לחיצה תמיד לבדוק עם בודק כבלים (Cable Tester) — דקה של בדיקה חוסכת שעה של חיפוש תקלה.</p>
   </div>
   <table class="resp">
@@ -520,7 +553,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
         <tr><th scope="row">Varifocal 2.7–13.5 מ״מ</th><td data-label="זווית">מתכווננת</td><td data-label="שימוש">כשלא יודעים מראש — מכוונים בשטח, לרוב ממונעת (Motorized)</td></tr>
       </tbody>
     </table>
-    <p><strong>כלל שטח:</strong> לזיהוי פנים של אדם צריך בערך 250 פיקסלים לרוחב הפנים בהקלטה. מצלמת 4MP עם עדשת 2.8 מ״מ מכסה שטח ענק אבל פנים במרחק 10 מטר יהיו כתם. לפעמים מצלמת 2MP עם עדשת 6 מ״מ נותנת זיהוי טוב יותר ממצלמת 8MP רחבה.</p>
+    <p><strong>כלל שטח:</strong> לזיהוי פנים של אדם צריך בערך 250 פיקסלים למטר (px/m) בצפיפות הפיקסלים על המטרה בהקלטה. מצלמת 4MP עם עדשת 2.8 מ״מ מכסה שטח ענק אבל פנים במרחק 10 מטר יהיו כתם. לפעמים מצלמת 2MP עם עדשת 6 מ״מ נותנת זיהוי טוב יותר ממצלמת 8MP רחבה.</p>
   </div>
   <div class="grid c2">
     <article class="card">
@@ -550,7 +583,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
   <p class="sec-sub">השאלה שכל לקוח שואל: "כמה ימים אחורה אוכל לראות?" — הנה איך מחשבים נכון.</p>
   <div class="card">
     <h3>הנוסחה</h3>
-    <div class="codeblock" dir="ltr">GB per day = Cameras × Bitrate (Mbps) × 3600 × Hours ÷ 8 ÷ 1000
+    <div class="codeblock" dir="ltr" lang="en">GB per day = Cameras × Bitrate (Mbps) × 3600 × Hours ÷ 8 ÷ 1000
 Days       = Disk size (GB) ÷ GB per day</div>
     <p>הגורם הקובע הוא <strong>קצב הביטים (Bitrate)</strong> של כל מצלמה — לא רק הרזולוציה. ערכים טיפוסיים בדחיסת H.265:</p>
     <table class="resp">
@@ -588,7 +621,7 @@ Days       = Disk size (GB) ÷ GB per day</div>
       </div>
       <div class="field">
         <label for="stHours">שעות הקלטה ביום</label>
-        <input id="stHours" type="number" min="1" max="24" value="24" inputmode="numeric">
+        <input id="stHours" type="number" min="0.5" max="24" step="0.5" value="24" inputmode="decimal">
       </div>
       <div class="field">
         <label for="stMotion">אחוז זמן עם תנועה <span class="hint">— 100% = הקלטה רציפה</span></label>
@@ -613,7 +646,8 @@ Days       = Disk size (GB) ÷ GB per day</div>
         </select>
       </div>
     </form>
-    <div class="result" id="storageResult" role="status" aria-live="polite"></div>
+    <div class="result" id="storageResult"><span class="big">10 ימים של הקלטה</span>8 מצלמות · 345.6 GB ליום · דיסק 4TB (כ־3,680 GB שמישים)</div>
+    <p class="sr-only" id="storageLive" role="status" aria-live="polite"></p>
     <p class="hint" style="color:var(--muted)">החישוב מקורב ומניח ניצול דיסק של כ־92%. בפועל ה־Bitrate משתנה לפי כמות התנועה והפרטים בתמונה.</p>
   </div>
   <div class="grid c2">
@@ -671,7 +705,7 @@ Days       = Disk size (GB) ÷ GB per day</div>
   </table>
   <div class="card">
     <h3>בדיקות רשת מהירות מהשטח</h3>
-    <div class="codeblock" dir="ltr">ping 192.168.1.99            # Is the recorder alive?
+    <div class="codeblock" dir="ltr" lang="en">ping 192.168.1.99            # Is the recorder alive?
 arp -a                       # Which MAC owns which IP?
 rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     <ul class="tight">
@@ -985,85 +1019,221 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
   function fmt(n, d){
     return n.toLocaleString("he-IL",{minimumFractionDigits:d||0, maximumFractionDigits:d||0});
   }
+  /* מספר עם עד 2 ספרות אחרי הנקודה, בלי אפסים מיותרים — כדי שהמשוואות יסתכמו נכון */
+  function fmtSmart(n){
+    var r = Math.round(n * 100) / 100;
+    return r.toLocaleString("he-IL",{minimumFractionDigits:0, maximumFractionDigits:2});
+  }
+  /* הכרזה לקורא־מסך עם השהיה, כדי לא להציף בכל הקלדה */
+  var liveTimers = {};
+  function announce(id, msg){
+    var el = document.getElementById(id);
+    if (!el) return;
+    clearTimeout(liveTimers[id]);
+    liveTimers[id] = setTimeout(function(){ el.textContent = msg; }, 600);
+  }
+  function readField(id, opts){
+    var el = document.getElementById(id);
+    var raw = el.value.trim();
+    var v = parseFloat(raw);
+    var ok = raw !== "" && isFinite(v) && v >= opts.min && v <= opts.max &&
+             (!opts.integer || Math.floor(v) === v);
+    if (ok) { el.removeAttribute("aria-invalid"); }
+    else { el.setAttribute("aria-invalid","true"); }
+    return {ok:ok, value:v, label:opts.label, min:opts.min, max:opts.max, integer:!!opts.integer};
+  }
+  function invalidMsg(fields){
+    var bad = fields.filter(function(f){ return !f.ok; });
+    if (!bad.length) return "";
+    return "בדקו את הערכים: " + bad.map(function(f){
+      return f.label + " (" + (f.integer ? "מספר שלם " : "") + "בין " + fmtSmart(f.min) + " ל־" + fmtSmart(f.max) + ")";
+    }).join(", ") + ".";
+  }
+
   /* ---------- Storage calculator ---------- */
   var stIds = ["stCams","stRes","stHours","stMotion","stDisk"];
   function calcStorage(){
-    var cams = Math.max(1, parseFloat(document.getElementById("stCams").value) || 1);
+    var camsF = readField("stCams",{min:1,max:64,integer:true,label:"מספר מצלמות"});
+    var hoursF = readField("stHours",{min:0.5,max:24,label:"שעות הקלטה ביום"});
+    var msg = invalidMsg([camsF, hoursF]);
+    var box = document.getElementById("storageResult");
+    if (msg) {
+      box.innerHTML = '<strong class="verdict-bad">' + msg + '</strong>';
+      announce("storageLive", msg);
+      return;
+    }
+    var cams = camsF.value, hours = hoursF.value;
     var mbps = parseFloat(document.getElementById("stRes").value);
-    var hours = Math.min(24, Math.max(1, parseFloat(document.getElementById("stHours").value) || 24));
     var motion = parseFloat(document.getElementById("stMotion").value);
     var diskTB = parseFloat(document.getElementById("stDisk").value);
     var gbPerDay = cams * mbps * 3600 * hours * motion / 8 / 1000;
     var usableGB = diskTB * 1000 * 0.92;
     var days = usableGB / gbPerDay;
-    var daysText = days >= 2 ? fmt(Math.floor(days)) + " ימים" : fmt(days,1) + " ימים";
-    document.getElementById("storageResult").innerHTML =
-      '<span class="big">' + daysText + ' של הקלטה</span>' +
-      fmt(cams) + ' מצלמות · ' + fmt(gbPerDay) + ' GB ליום · דיסק ' + fmt(diskTB) +
-      'TB (כ־' + fmt(usableGB) + ' GB שמישים)' +
-      (days < 7 ? '<br><strong>שימו לב:</strong> פחות משבוע הקלטה — מומלץ דיסק גדול יותר או הקלטת אירועים.' : '');
+    var daysText;
+    if (days < 1) {
+      var hrs = Math.max(1, Math.floor(days * 24));
+      daysText = "כ־" + fmt(hrs) + (hrs === 1 ? " שעה" : " שעות") + " של הקלטה";
+    } else if (days < 2) {
+      daysText = fmt(days,1) + " ימים של הקלטה";
+    } else {
+      daysText = fmt(Math.floor(days)) + " ימים של הקלטה";
+    }
+    var warn = days < 7 ? '<br><strong class="verdict-warn">שימו לב:</strong> פחות משבוע הקלטה — מומלץ דיסק גדול יותר או הקלטת אירועים.' : '';
+    box.innerHTML =
+      '<span class="big">' + daysText + '</span>' +
+      fmt(cams) + ' מצלמות · ' + fmtSmart(gbPerDay) + ' GB ליום · דיסק ' + fmtSmart(diskTB) +
+      'TB (כ־' + fmt(usableGB) + ' GB שמישים)' + warn;
+    announce("storageLive", daysText + ". " + fmtSmart(gbPerDay) + " גיגה־בייט ליום.");
   }
   stIds.forEach(function(id){
     document.getElementById(id).addEventListener("input", calcStorage);
     document.getElementById(id).addEventListener("change", calcStorage);
   });
+  document.getElementById("storageForm").addEventListener("submit", function(e){ e.preventDefault(); calcStorage(); });
   calcStorage();
 
   /* ---------- PoE calculator ---------- */
   var poeIds = ["poeCams","poeWatts","poeBudget","poeMargin"];
   function calcPoe(){
-    var cams = Math.max(1, parseFloat(document.getElementById("poeCams").value) || 1);
-    var watts = Math.max(0, parseFloat(document.getElementById("poeWatts").value) || 0);
-    var budget = Math.max(1, parseFloat(document.getElementById("poeBudget").value) || 1);
+    var camsF = readField("poeCams",{min:1,max:64,integer:true,label:"מספר מצלמות"});
+    var wattsF = readField("poeWatts",{min:0.1,max:90,label:"צריכה למצלמה"});
+    var budgetF = readField("poeBudget",{min:1,max:2000,label:"תקציב ההספק"});
+    var msg = invalidMsg([camsF, wattsF, budgetF]);
+    var box = document.getElementById("poeResult");
+    if (msg) {
+      box.innerHTML = '<strong class="verdict-bad">' + msg + '</strong>';
+      announce("poeLive", msg);
+      return;
+    }
+    var cams = camsF.value, watts = wattsF.value, budget = budgetF.value;
     var margin = parseFloat(document.getElementById("poeMargin").value);
     var need = cams * watts;
     var needMargin = need * (1 + margin);
     var pct = Math.round(need / budget * 100);
-    var verdict;
+    var verdict, verdictText;
     if (needMargin <= budget) {
-      verdict = '<strong style="color:var(--ok-line)">תקין ✓</strong> — נשאר מרווח של ' + fmt(budget - needMargin) + 'W מעבר למרווח הביטחון.';
+      verdictText = "תקין. נשאר מרווח של " + fmtSmart(budget - needMargin) + " וואט מעבר למרווח הביטחון.";
+      verdict = '<strong class="verdict-ok">תקין ✓</strong> — נשאר מרווח של ' + fmtSmart(budget - needMargin) + 'W מעבר למרווח הביטחון.';
     } else if (need <= budget) {
-      verdict = '<strong style="color:var(--warn-line)">גבולי ⚠</strong> — יעבוד, אבל בלי מרווח ביטחון מספיק. בלילה קר או עם מצלמה נוספת עלולות להיות ניתוקים.';
+      verdictText = "גבולי. יעבוד, אבל בלי מרווח ביטחון מספיק.";
+      verdict = '<strong class="verdict-warn">גבולי ⚠</strong> — יעבוד, אבל בלי מרווח ביטחון מספיק. בלילה קר או עם מצלמה נוספת עלולות להיות ניתוקים.';
     } else {
-      verdict = '<strong style="color:var(--bad-line)">חריגה ✗</strong> — חסרים ' + fmt(need - budget) + 'W. צריך מתג עם תקציב גדול יותר או פיצול לשני מתגים.';
+      verdictText = "חריגה. חסרים " + fmtSmart(need - budget) + " וואט.";
+      verdict = '<strong class="verdict-bad">חריגה ✗</strong> — חסרים ' + fmtSmart(need - budget) + 'W. צריך מתג עם תקציב גדול יותר או פיצול לשני מתגים.';
     }
-    document.getElementById("poeResult").innerHTML =
-      '<span class="big">' + fmt(need) + 'W מתוך ' + fmt(budget) + 'W (' + pct + '%)</span>' +
-      fmt(cams) + ' מצלמות × ' + fmt(watts, watts % 1 ? 1 : 0) + 'W = ' + fmt(need) +
-      'W · עם מרווח ביטחון: ' + fmt(Math.ceil(needMargin)) + 'W<br>' + verdict;
+    box.innerHTML =
+      '<span class="big">' + fmtSmart(need) + 'W מתוך ' + fmtSmart(budget) + 'W (' + pct + '%)</span>' +
+      fmt(cams) + ' מצלמות × ' + fmtSmart(watts) + 'W = ' + fmtSmart(need) +
+      'W · עם מרווח ביטחון: ' + fmtSmart(needMargin) + 'W<br>' + verdict;
+    announce("poeLive", fmtSmart(need) + " וואט מתוך " + fmtSmart(budget) + ". " + verdictText);
   }
   poeIds.forEach(function(id){
     document.getElementById(id).addEventListener("input", calcPoe);
     document.getElementById(id).addEventListener("change", calcPoe);
   });
+  document.getElementById("poeForm").addEventListener("submit", function(e){ e.preventDefault(); calcPoe(); });
   calcPoe();
 
   /* ---------- Search ---------- */
   var q = document.getElementById("q");
   var status = document.getElementById("searchStatus");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var FINAL = {"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
+  function normalize(str){
+    return str.toLowerCase()
+      .replace(/[\u0591-\u05C7]/g, "")
+      .replace(/[ךםןףץ]/g, function(c){ return FINAL[c]; })
+      .replace(/[׳'״"־\-–—\/.,:;()[\]{}<>|+=*?!%°]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  /* צורות יחיד/רבים בעברית: מצלמה↔מצלמות, תקלה↔תקלות, דיסקים↔דיסק */
+  function tokenVariants(tok){
+    var vars = [tok];
+    function add(v){ if (v.length >= 3) vars.push(v); }
+    if (tok.length > 3 && tok.slice(-2) === "ות") { add(tok.slice(0,-2) + "ה"); add(tok.slice(0,-2)); }
+    if (tok.length > 3 && tok.slice(-2) === "ימ") { add(tok.slice(0,-2)); }
+    if (tok.length > 2 && tok.slice(-1) === "ה") { add(tok.slice(0,-1)); add(tok.slice(0,-1) + "ות"); }
+    return vars;
+  }
+  function matches(text, tokens){
+    return tokens.every(function(tok){
+      return tokenVariants(tok).some(function(v){ return text.indexOf(v) !== -1; });
+    });
+  }
+  /* ביטוי מדויק קודם ("אין תמונה" = פרק אחד), ואם אין — כל המילים בנפרד */
+  function matchSet(texts, tokens){
+    if (tokens.length > 1) {
+      var phrase = tokens.join(" ");
+      var phraseHits = texts.map(function(t){ return t.indexOf(phrase) !== -1; });
+      if (phraseHits.some(Boolean)) return phraseHits;
+    }
+    return texts.map(function(t){ return matches(t, tokens); });
+  }
+  var sectionText = sections.map(function(s){ return normalize(s.textContent); });
+  var allDetails = Array.prototype.slice.call(document.querySelectorAll("main details"));
+  var detailsText = allDetails.map(function(d){ return normalize(d.textContent); });
+  function restoreDetails(){
+    allDetails.forEach(function(d){
+      if (d.dataset.searchOpened === "1") {
+        d.open = d.dataset.searchWasOpen === "1";
+        delete d.dataset.searchOpened;
+        delete d.dataset.searchWasOpen;
+      }
+    });
+  }
   function runSearch(){
-    var term = q.value.trim().toLowerCase();
-    if (!term) {
+    var tokens = normalize(q.value).split(" ").filter(Boolean);
+    if (!tokens.length) {
       sections.forEach(function(s){ s.hidden = false; });
+      restoreDetails();
       status.textContent = "";
+      announce("searchLive", "");
       return;
     }
     var shown = 0;
-    sections.forEach(function(s){
-      var match = s.textContent.toLowerCase().indexOf(term) !== -1;
-      s.hidden = !match;
-      if (match) shown++;
+    var sectionHits = matchSet(sectionText, tokens);
+    sections.forEach(function(s, i){
+      s.hidden = !sectionHits[i];
+      if (sectionHits[i]) shown++;
     });
-    status.textContent = shown
+    var detailsHits = matchSet(detailsText, tokens);
+    /* פתיחת תקלות/שאלות סגורות שהתוצאה בתוכן, ושחזור המצב בניקוי */
+    allDetails.forEach(function(d, i){
+      var section = d.closest("section");
+      if (section && !section.hidden && detailsHits[i]) {
+        if (d.dataset.searchOpened !== "1") {
+          d.dataset.searchWasOpen = d.open ? "1" : "0";
+          d.dataset.searchOpened = "1";
+        }
+        d.open = true;
+      } else if (d.dataset.searchOpened === "1") {
+        d.open = d.dataset.searchWasOpen === "1";
+        delete d.dataset.searchOpened;
+        delete d.dataset.searchWasOpen;
+      }
+    });
+    var msg = shown
       ? "נמצאו " + shown + " פרקים שמכילים את החיפוש."
       : "לא נמצאו תוצאות. נסו מילה אחרת, למשל: PoE, פורט, דיסק, תקלה.";
+    status.textContent = msg;
+    announce("searchLive", msg);
   }
   q.addEventListener("input", runSearch);
+  q.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && q.value) { q.value = ""; runSearch(); }
+  });
   document.getElementById("clearSearch").addEventListener("click", function(){
     q.value = "";
     runSearch();
     q.focus();
+  });
+  /* קישור בתוכן העניינים לפרק מוסתר בחיפוש: מנקים חיפוש ואז קופצים */
+  document.querySelectorAll("nav.toc a").forEach(function(a){
+    a.addEventListener("click", function(){
+      var target = document.querySelector(a.getAttribute("href"));
+      if (target && target.hidden) { q.value = ""; runSearch(); }
+    });
   });
 
   /* ---------- Back to top ---------- */
@@ -1073,7 +1243,8 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     else { toTop.classList.remove("show"); }
   }, {passive:true});
   toTop.addEventListener("click", function(){
-    window.scrollTo({top:0, behavior:"smooth"});
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
     document.getElementById("main").focus({preventScroll:true});
   });
 })();
