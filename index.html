@@ -165,6 +165,17 @@ tbody th{background:var(--card2)}
   .swatch{forced-color-adjust:none}
 }
 @media print{
+  /* הדפסה תמיד בהירה וקריאה, גם כשהמכשיר במצב כהה */
+  :root{
+    --bg:#ffffff; --bg2:#ffffff; --card:#ffffff; --card2:#f4f9ff;
+    --ink:#000000; --muted:#33475c; --line:#9db8d2;
+    --accent:#0369a1; --accent2:#0f766e; --accent-ink:#ffffff;
+    --chip:#e0f2fe; --warn-bg:#fff7e6; --warn-line:#d97706; --warn-ink:#7c4a03;
+    --ok-bg:#e8f7ee; --ok-line:#15803d; --ok-ink:#14532d;
+    --bad-bg:#fdecec; --bad-line:#b91c1c; --bad-ink:#7f1d1d;
+    --code-bg:#0b1e33; --code-ink:#a5f3fc;
+    color-scheme:light;
+  }
   nav.toc,.searchbox,#toTop,.skip{display:none!important}
   body{background:#fff;color:#000}
   .card,.diagram,details{box-shadow:none}
@@ -268,7 +279,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
     <p>כל מערכת מצלמות אבטחה (CCTV) בנויה מאותה שרשרת:</p>
     <ol class="tight">
       <li><strong>המצלמה</strong> קולטת אור דרך העדשה והופכת אותו לאות וידאו — אנלוגי (על כבל קואקס) או דיגיטלי (על כבל רשת).</li>
-      <li><strong>המקליט</strong> (DVR / NVR / XVR) מקבל את כל המצלמות, דוחס את הווידאו ושומר אותו על דיסק קשיח, בדרך כלל במעגליות — כשהדיסק מתמלא, ההקלטות הישנות נמחקות אוטומטית.</li>
+      <li><strong>המקליט</strong> (DVR / NVR / XVR) מקבל את כל המצלמות, דוחס את הווידאו ושומר אותו על דיסק קשיח, בדרך כלל בהקלטה מעגלית — כשהדיסק מתמלא, ההקלטות הישנות נמחקות אוטומטית.</li>
       <li><strong>הצפייה</strong> נעשית על מסך שמחובר למקליט (HDMI/VGA), ממחשב ברשת המקומית, או מהטלפון דרך האינטרנט.</li>
     </ol>
     <p>ההבדל המהותי בין סוגי המערכות הוא <strong>איפה הווידאו הופך לדיגיטלי</strong>: במערכת אנלוגית זה קורה בתוך המקליט (DVR), ובמערכת IP זה קורה כבר בתוך המצלמה עצמה — והמקליט (NVR) רק מקבל זרם דיגיטלי מוכן דרך הרשת.</p>
@@ -789,6 +800,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
       <h3>רמה מתקדמת</h3>
       <ul class="tight">
         <li>VLAN נפרד למצלמות, בלי גישה לאינטרנט ובלי גישה למחשבי העסק.</li>
+        <li>חומת אש (Firewall) בראוטר: לוודא שלא נפתחו פורטים למקליט או למצלמות בלי ידיעתכם, ולבדוק שאין כללי הפניית פורטים ישנים שנשכחו.</li>
         <li>גישה מרחוק רק דרך VPN או P2P — בלי Port Forwarding.</li>
         <li>הגבלת גישה לפי כתובת IP (IP Filter) במצלמות שתומכות.</li>
         <li>HTTPS לממשק הניהול, נעילת משתמש אחרי ניסיונות כושלים.</li>
@@ -895,7 +907,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     <summary>הדיסק מלא / לא מזוהה / אין הקלטות</summary>
     <div class="body">
       <ol class="tight">
-        <li>לבדוק בהגדרות: הקלטה במעגליות (Overwrite) מופעלת? אם לא — הדיסק מתמלא וההקלטה נעצרת.</li>
+        <li>לבדוק בהגדרות: הקלטה מעגלית (Overwrite) מופעלת? אם לא — הדיסק מתמלא וההקלטה נעצרת.</li>
         <li>לבדוק סטטוס דיסק: תקין / שגיאה / לא מזוהה. דיסק שלא מזוהה: כבל SATA, חשמל, או דיסק מת.</li>
         <li>דיסק חדש חייב אתחול (Format) מתוך המקליט לפני הקלטה.</li>
         <li>לבדוק שלוח ההקלטה מוגדר (24/7 או תנועה) ושהערוצים מסומנים להקלטה.</li>
@@ -1083,7 +1095,10 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
       var hrs = Math.max(1, Math.floor(days * 24));
       daysText = "כ־" + fmt(hrs) + (hrs === 1 ? " שעה" : " שעות") + " של הקלטה";
     } else if (days < 2) {
-      daysText = Math.round(days * 10) === 10 ? "כ־יום אחד של הקלטה" : fmt(days,1) + " ימים של הקלטה";
+      var days1 = Math.round(days * 10) / 10;
+      if (days1 <= 1) { daysText = "כ־יום אחד של הקלטה"; }
+      else if (days1 >= 2) { daysText = "כ־2 ימים של הקלטה"; }
+      else { daysText = fmt(days1,1) + " ימים של הקלטה"; }
     } else {
       daysText = fmt(Math.floor(days)) + " ימים של הקלטה";
     }
@@ -1121,12 +1136,19 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     var pct = Math.round(need / budget * 100);
     var verdict, verdictText;
     if (needMargin <= budget) {
+      var spare = budget - needMargin;
       var spareNote = margin > 0 ? " מעבר למרווח הביטחון" : "";
-      verdictText = "תקין. נשאר מרווח של " + fmtSmart(budget - needMargin) + " וואט" + spareNote + ".";
-      verdict = '<strong class="verdict-ok">תקין ✓</strong> — נשאר מרווח של ' + fmtSmart(budget - needMargin) + 'W' + spareNote + '.';
+      if (spare < 0.005) {
+        verdictText = "תקין, בדיוק בתוך התקציב.";
+        verdict = '<strong class="verdict-ok">תקין ✓</strong> — בדיוק בתוך התקציב' +
+          (margin > 0 ? ", כולל מרווח הביטחון" : "") + ".";
+      } else {
+        verdictText = "תקין. נשאר מרווח של " + fmtSmart(spare) + " וואט" + spareNote + ".";
+        verdict = '<strong class="verdict-ok">תקין ✓</strong> — נשאר מרווח של ' + fmtSmart(spare) + 'W' + spareNote + '.';
+      }
     } else if (need <= budget) {
       verdictText = "גבולי. יעבוד, אבל בלי מרווח ביטחון מספיק.";
-      verdict = '<strong class="verdict-warn">גבולי ⚠</strong> — יעבוד, אבל בלי מרווח ביטחון מספיק. בלילה קר או עם מצלמה נוספת עלולות להיות ניתוקים.';
+      verdict = '<strong class="verdict-warn">גבולי ⚠</strong> — יעבוד, אבל בלי מרווח ביטחון מספיק. בלילה קר או עם מצלמה נוספת עלולים להיות ניתוקים.';
     } else {
       verdictText = "חריגה. חסרים " + fmtSmart(need - budget) + " וואט.";
       verdict = '<strong class="verdict-bad">חריגה ✗</strong> — חסרים ' + fmtSmart(need - budget) + 'W. צריך מתג עם תקציב גדול יותר או פיצול לשני מתגים.';
@@ -1153,14 +1175,29 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     return str.toLowerCase()
       .replace(/[\u0591-\u05C7]/g, "")
       .replace(/[ךםןףץ]/g, function(c){ return FINAL[c]; })
-      .replace(/[׳'״"־\-–—\/.,:;()[\]{}<>|+=*?!%°]/g, " ")
+      /* גרש הוא חלק מהמילה (צ׳קליסט, ג׳ויסטיק) — מסירים אותו, לא מפצלים */
+      .replace(/[׳'״"]/g, "")
+      .replace(/[־\-–—\/.,:;()[\]{}<>|+=*?!%°]/g, " ")
       .replace(/\s+/g, " ")
       /* כתיבים חלופיים נפוצים בחיפוש */
       .replace(/סיסמאות/g, "סיסמות")
       .replace(/סיסמא/g, "סיסמה")
-      .replace(/ווייפיי|וייפי/g, "wifi")
+      .replace(/ווייפיי|וויי פיי|ויי פיי|ווי פיי|וייפי|וויפי|ואיפיי/g, "wifi")
       .replace(/\bwi fi\b/g, "wifi")
       .replace(/אינ וידאו/g, "אינ תמונה") /* אחרי המרת אותיות סופיות: אין ← אינ */
+      .replace(/נתבימ/g, "ראוטרימ")
+      .replace(/(^| )נתב( |$)/g, "$1ראוטר$2")
+      .replace(/אייפי|איי פי/g, "ip")
+      .replace(/הארד דיסק/g, "דיסק")
+      .replace(/כוננימ/g, "דיסקימ")
+      .replace(/(^| )כוננ( |$)/g, "$1דיסק$2") /* כונן ← כוננ אחרי המרת סופיות */
+      .replace(/ביטרייט/g, "bitrate")
+      .replace(/מגהפיקסל/g, "מגה פיקסל")
+      .replace(/פיירוול/g, "חומת אש")
+      .replace(/נשכחה/g, "שכחתי")
+      .replace(/(^| )עדכונ( |$)/g, "$1לעדכנ$2") /* עדכון ← עדכונ; לעדכן ← לעדכנ */
+      .replace(/(^| )החלפת( |$)/g, "$1להחליפ$2") /* להחליף ← להחליפ */
+      .replace(/הפניית פורטימ/g, "port פורטימ")
       .trim();
   }
   /* צורות יחיד/רבים בעברית: מצלמה↔מצלמות, תקלה↔תקלות, דיסקים↔דיסק */
