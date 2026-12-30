@@ -195,7 +195,7 @@ details .body{padding:0 20px 18px}
   margin-top:16px;border-radius:14px;padding:18px 20px;background:var(--card2);
   border:1.5px dashed var(--accent);font-size:1.05rem;
 }
-.result .big{font-family:"Rubik",sans-serif;font-size:clamp(1.45rem,6vw,1.9rem);font-weight:900;color:var(--accent);display:block;line-height:1.2}
+.result .big{font-family:"Rubik",sans-serif;font-size:clamp(1.45rem,6vw,1.9rem);font-weight:900;color:var(--accent);display:block;line-height:1.2;margin:0}
 .tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.88rem;margin:2px}
 .yes{color:var(--ok-line);font-weight:800}.no{color:var(--bad-line);font-weight:800}
 .checklist{list-style:none;padding:0;margin:.4em 0}
@@ -237,7 +237,8 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
     </div>
     <p id="searchStatus"></p>
     <p class="sr-only" id="searchLive" role="status" aria-live="polite"></p>
-    <noscript><p>החיפוש והמחשבונים דורשים JavaScript. כל תוכן המדריך זמין גם בלי חיפוש — גללו או השתמשו בתוכן העניינים.</p></noscript>
+    <p id="noJsNote">החיפוש והמחשבונים דורשים JavaScript. כל תוכן המדריך זמין גם בלי חיפוש — גללו או השתמשו בתוכן העניינים.</p>
+    <script>document.getElementById("noJsNote").remove();</script>
   </div>
 </header>
 
@@ -275,7 +276,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
     <p>ההבדל המהותי בין סוגי המערכות הוא <strong>איפה הווידאו הופך לדיגיטלי</strong>: במערכת אנלוגית זה קורה בתוך המקליט (DVR), ובמערכת IP זה קורה כבר בתוך המצלמה עצמה — והמקליט (NVR) רק מקבל זרם דיגיטלי מוכן דרך הרשת.</p>
   </div>
   <figure class="diagram">
-    <p class="diagram-label">אנלוגי — DVR</p>
+    <h3 class="diagram-label">אנלוגי — DVR</h3>
     <ol class="flow">
       <li class="box">מצלמה אנלוגית</li>
       <li class="link"><span>קואקס BNC</span><span class="arrow" aria-hidden="true">←</span><span>חשמל 12V נפרד</span></li>
@@ -283,7 +284,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
       <li class="link"><span class="arrow" aria-hidden="true">←</span></li>
       <li class="box">מסך / טלפון</li>
     </ol>
-    <p class="diagram-label">IP — NVR</p>
+    <h3 class="diagram-label">IP — NVR</h3>
     <ol class="flow">
       <li class="box">מצלמת IP</li>
       <li class="link"><span>כבל רשת RJ45</span><span class="arrow" aria-hidden="true">←</span><span>וידאו + חשמל (PoE)</span></li>
@@ -470,7 +471,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
         </select>
       </div>
     </form>
-    <div class="result" id="poeResult"><span class="big">72W מתוך 96W (75%)</span>8 מצלמות × 9W = 72W · עם מרווח ביטחון: 86.4W<br><strong class="verdict-ok">תקין ✓</strong> — נשאר מרווח של 9.6W מעבר למרווח הביטחון.</div>
+    <div class="result" id="poeResult"><h4 class="big">72W מתוך 96W (75%)</h4>8 מצלמות × 9W = 72W · עם מרווח ביטחון: 86.4W<br><strong class="verdict-ok">תקין ✓</strong> — נשאר מרווח של 9.6W מעבר למרווח הביטחון.</div>
     <p class="sr-only" id="poeLive" role="status" aria-live="polite"></p>
   </div>
   <div class="callout warn">
@@ -655,7 +656,7 @@ Days       = Disk size (GB) ÷ GB per day</div>
         </select>
       </div>
     </form>
-    <div class="result" id="storageResult"><span class="big">10 ימים של הקלטה</span>8 מצלמות · 345.6 GB ליום · דיסק 4TB (כ־3,680 GB שמישים)</div>
+    <div class="result" id="storageResult"><h4 class="big">10 ימים של הקלטה</h4>8 מצלמות · 345.6 GB ליום · דיסק 4TB (כ־3,680 GB שמישים)</div>
     <p class="sr-only" id="storageLive" role="status" aria-live="polite"></p>
     <p class="hint" style="color:var(--muted)">החישוב מקורב ומניח ניצול דיסק של כ־92%. בפועל ה־Bitrate משתנה לפי כמות התנועה והפרטים בתמונה.</p>
   </div>
@@ -1094,7 +1095,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     }
     var warn = days < 7 ? '<br><strong class="verdict-warn">שימו לב:</strong> פחות משבוע הקלטה — מומלץ דיסק גדול יותר או הקלטת אירועים.' : '';
     box.innerHTML =
-      '<span class="big">' + daysText + '</span>' +
+      '<h4 class="big">' + daysText + '</h4>' +
       camWord(cams) + ' · ' + fmtSmart(gbPerDay) + ' GB ליום · דיסק ' + fmtSmart(diskTB) +
       'TB (כ־' + fmt(usableGB) + ' GB שמישים)' + warn;
     announce("storageLive", daysText + ". " + fmtSmart(gbPerDay) + " גיגה־בייט ליום.");
@@ -1144,7 +1145,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
       verdict = '<strong class="verdict-bad">חריגה ✗</strong> — חסרים ' + fmtSmart(need - budget) + 'W. צריך מתג עם תקציב גדול יותר או פיצול לשני מתגים.';
     }
     box.innerHTML =
-      '<span class="big">' + fmtSmart(need) + 'W מתוך ' + fmtSmart(budget) + 'W (' + pct + '%)</span>' +
+      '<h4 class="big">' + fmtSmart(need) + 'W מתוך ' + fmtSmart(budget) + 'W (' + pct + '%)</h4>' +
       camWord(cams) + ' × ' + fmtSmart(watts) + 'W = ' + fmtSmart(need) +
       (margin > 0 ? 'W · עם מרווח ביטחון: ' + fmtSmart(needMargin) + 'W' : 'W') + '<br>' + verdict;
     announce("poeLive", fmtSmart(need) + " וואט מתוך " + fmtSmart(budget) + ". " + verdictText);
