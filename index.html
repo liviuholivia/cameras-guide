@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="מדריך מצלמות אבטחה מפורט בעברית: DVR מול NVR מול XVR, מצלמות אנלוגיות מול IP, PoE, כבלים ומחברים, רזולוציות ועדשות, אחסון, פורטים וגישה מרחוק, אבטחה ופתרון תקלות צעד־אחר־צעד.">
 <link rel="icon" href="data:,">
 <title>מדריך מצלמות DVR/NVR</title>
@@ -11,28 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+/* ערכת נושא כהה קבועה — כמו דף הפורטים, בלי תלות בהגדרת המכשיר */
 :root{
-  --bg:#eef4fb; --bg2:#e2edf9; --card:#ffffff; --card2:#f4f9ff;
-  --ink:#0b1e33; --muted:#3d5a76; --line:#c3d6ea;
-  --accent:#0369a1; --accent2:#0f766e; --accent-ink:#ffffff;
-  --chip:#e0f2fe; --warn-bg:#fff7e6; --warn-line:#d97706; --warn-ink:#7c4a03;
-  --ok-bg:#e8f7ee; --ok-line:#15803d; --ok-ink:#14532d;
-  --bad-bg:#fdecec; --bad-line:#b91c1c; --bad-ink:#7f1d1d;
-  --code-bg:#0b1e33; --code-ink:#a5f3fc;
-  --shadow:0 10px 30px rgba(3,60,110,.12);
+  color-scheme:dark;
+  --bg:#050f1f; --bg2:#081831; --card:#0d2138; --card2:#0a1a2e;
+  --ink:#eaf4ff; --muted:#a9c4de; --line:#1e3d5f;
+  --accent:#22d3ee; --accent2:#2dd4bf; --accent-ink:#04222e;
+  --chip:#0e2c47; --warn-bg:#2b2108; --warn-line:#f59e0b; --warn-ink:#fde68a;
+  --ok-bg:#0a2a18; --ok-line:#4ade80; --ok-ink:#bbf7d0;
+  --bad-bg:#2e1010; --bad-line:#f87171; --bad-ink:#fecaca;
+  --code-bg:#04101f; --code-ink:#67e8f9;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
   --radius:18px;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#050f1f; --bg2:#081831; --card:#0d2138; --card2:#0a1a2e;
-    --ink:#eaf4ff; --muted:#a9c4de; --line:#1e3d5f;
-    --accent:#22d3ee; --accent2:#2dd4bf; --accent-ink:#04222e;
-    --chip:#0e2c47; --warn-bg:#2b2108; --warn-line:#f59e0b; --warn-ink:#fde68a;
-    --ok-bg:#0a2a18; --ok-line:#4ade80; --ok-ink:#bbf7d0;
-    --bad-bg:#2e1010; --bad-line:#f87171; --bad-ink:#fecaca;
-    --code-bg:#04101f; --code-ink:#67e8f9;
-    --shadow:0 10px 30px rgba(0,0,0,.45);
-  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
