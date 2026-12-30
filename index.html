@@ -92,6 +92,10 @@ main{scroll-margin-top:128px}
   nav.toc{position:static}
   section,main{scroll-margin-top:16px}
 }
+/* במסכי ביניים התפריט הדביק נשבר לשלוש שורות — מרווח גדול יותר כדי שכותרת לא תסתתר מתחתיו */
+@media(min-width:761px) and (max-width:900px){
+  section,main{scroll-margin-top:190px}
+}
 .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .sec-num{
   flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
@@ -163,8 +167,12 @@ tbody th{background:var(--card2)}
 @media print{
   nav.toc,.searchbox,#toTop,.skip{display:none!important}
   body{background:#fff;color:#000}
-  .card,.diagram,details{box-shadow:none;break-inside:avoid}
+  .card,.diagram,details{box-shadow:none}
+  .diagram,tr{break-inside:avoid}
+  /* מדפיסים את כל המדריך, גם פרקים שמוסתרים כרגע בחיפוש וגם תקלות סגורות */
+  section[hidden]{display:block!important}
   details .body{display:block}
+  details::details-content{content-visibility:visible}
   summary::after{display:none}
   section{margin-top:24px}
 }
@@ -186,7 +194,7 @@ details .body{padding:0 20px 18px}
   margin-top:16px;border-radius:14px;padding:18px 20px;background:var(--card2);
   border:1.5px dashed var(--accent);font-size:1.05rem;
 }
-.result .big{font-family:"Rubik",sans-serif;font-size:1.9rem;font-weight:900;color:var(--accent);display:block;line-height:1.2}
+.result .big{font-family:"Rubik",sans-serif;font-size:clamp(1.45rem,6vw,1.9rem);font-weight:900;color:var(--accent);display:block;line-height:1.2}
 .tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:700;font-size:.88rem;margin:2px}
 .yes{color:var(--ok-line);font-weight:800}.no{color:var(--bad-line);font-weight:800}
 .checklist{list-style:none;padding:0;margin:.4em 0}
@@ -223,7 +231,7 @@ footer .credit{font-weight:800;color:var(--ink);direction:ltr}
   <div class="searchbox" role="search" aria-label="חיפוש במדריך">
     <label for="q">חיפוש במדריך</label>
     <div class="searchrow">
-      <input id="q" type="search" placeholder="לדוגמה: PoE, פורט 554, אין תמונה, דיסק מלא…" autocomplete="off" aria-describedby="searchStatus">
+      <input id="q" type="search" placeholder="לדוגמה: PoE, אין תמונה…" autocomplete="off" aria-describedby="searchStatus">
       <button class="btn secondary" id="clearSearch" type="button">ניקוי</button>
     </div>
     <p id="searchStatus"></p>
@@ -1024,6 +1032,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     var r = Math.round(n * 100) / 100;
     return r.toLocaleString("he-IL",{minimumFractionDigits:0, maximumFractionDigits:2});
   }
+  function camWord(n){ return n === 1 ? "מצלמה אחת" : fmt(n) + " מצלמות"; }
   /* הכרזה לקורא־מסך עם השהיה, כדי לא להציף בכל הקלדה */
   var liveTimers = {};
   function announce(id, msg){
@@ -1081,7 +1090,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     var warn = days < 7 ? '<br><strong class="verdict-warn">שימו לב:</strong> פחות משבוע הקלטה — מומלץ דיסק גדול יותר או הקלטת אירועים.' : '';
     box.innerHTML =
       '<span class="big">' + daysText + '</span>' +
-      fmt(cams) + ' מצלמות · ' + fmtSmart(gbPerDay) + ' GB ליום · דיסק ' + fmtSmart(diskTB) +
+      camWord(cams) + ' · ' + fmtSmart(gbPerDay) + ' GB ליום · דיסק ' + fmtSmart(diskTB) +
       'TB (כ־' + fmt(usableGB) + ' GB שמישים)' + warn;
     announce("storageLive", daysText + ". " + fmtSmart(gbPerDay) + " גיגה־בייט ליום.");
   }
@@ -1124,7 +1133,7 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     }
     box.innerHTML =
       '<span class="big">' + fmtSmart(need) + 'W מתוך ' + fmtSmart(budget) + 'W (' + pct + '%)</span>' +
-      fmt(cams) + ' מצלמות × ' + fmtSmart(watts) + 'W = ' + fmtSmart(need) +
+      camWord(cams) + ' × ' + fmtSmart(watts) + 'W = ' + fmtSmart(need) +
       (margin > 0 ? 'W · עם מרווח ביטחון: ' + fmtSmart(needMargin) + 'W' : 'W') + '<br>' + verdict;
     announce("poeLive", fmtSmart(need) + " וואט מתוך " + fmtSmart(budget) + ". " + verdictText);
   }
@@ -1146,6 +1155,12 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
       .replace(/[ךםןףץ]/g, function(c){ return FINAL[c]; })
       .replace(/[׳'״"־\-–—\/.,:;()[\]{}<>|+=*?!%°]/g, " ")
       .replace(/\s+/g, " ")
+      /* כתיבים חלופיים נפוצים בחיפוש */
+      .replace(/סיסמאות/g, "סיסמות")
+      .replace(/סיסמא/g, "סיסמה")
+      .replace(/ווייפיי|וייפי/g, "wifi")
+      .replace(/\bwi fi\b/g, "wifi")
+      .replace(/אינ וידאו/g, "אינ תמונה") /* אחרי המרת אותיות סופיות: אין ← אינ */
       .trim();
   }
   /* צורות יחיד/רבים בעברית: מצלמה↔מצלמות, תקלה↔תקלות, דיסקים↔דיסק */
@@ -1155,6 +1170,8 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
     if (tok.length > 3 && tok.slice(-2) === "ות") { add(tok.slice(0,-2) + "ה"); add(tok.slice(0,-2)); }
     if (tok.length > 3 && tok.slice(-2) === "ימ") { add(tok.slice(0,-2)); }
     if (tok.length > 2 && tok.slice(-1) === "ה") { add(tok.slice(0,-1)); add(tok.slice(0,-1) + "ות"); }
+    /* צורת סמיכות: מצלמת/תקלת/סיסמת → מצלמה/מצלמות וכו׳ */
+    if (tok.length > 3 && tok.slice(-1) === "ת") { add(tok.slice(0,-1) + "ה"); add(tok.slice(0,-1) + "ות"); }
     return vars;
   }
   function matches(text, tokens){
@@ -1238,9 +1255,11 @@ rtsp://user:pass@192.168.1.100:554/stream1   # Test in VLC</div>
         delete d.dataset.searchWasOpen;
       }
     });
-    var msg = shown
-      ? "נמצאו " + shown + " פרקים שמכילים את החיפוש."
-      : "לא נמצאו תוצאות. נסו מילה אחרת, למשל: PoE, פורט, דיסק, תקלה.";
+    var msg;
+    if (shown === 1) { msg = "נמצא פרק אחד שמכיל את החיפוש."; }
+    else if (shown === 2) { msg = "נמצאו שני פרקים שמכילים את החיפוש."; }
+    else if (shown > 2) { msg = "נמצאו " + shown + " פרקים שמכילים את החיפוש."; }
+    else { msg = "לא נמצאו תוצאות. נסו מילה אחרת, למשל: PoE, פורט, דיסק, תקלה."; }
     status.textContent = msg;
     announce("searchLive", msg);
   }
